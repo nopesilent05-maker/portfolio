@@ -37,17 +37,19 @@ portfolio/
 │   │   └── og-cover.jpg  # gambar pratinjau saat link dibagikan
 │   ├── docs/CV-Ikrom-Muzadi.pdf
 │   ├── fonts/            # Space Grotesk & Inter (woff2, OFL)
-│   └── icons/favicon.svg
+│   └── icons/            # favicon + tools/ (logo software, Devicon)
 ├── css/
-│   ├── style.css         # design system + semua komponen
-│   ├── animations.css    # keyframes, state reveal, Reduce Motion
-│   └── responsive.css    # laptop, tablet, ponsel
+│   ├── style.css         # design system + komponen dasar
+│   ├── animations.css    # keyframes, state reveal, Kurangi animasi
+│   ├── responsive.css    # laptop, tablet, ponsel
+│   └── components.css    # beranda (dock), ikon, tombol Beranda, kartu software
 └── js/
     ├── projects.js       # ⭐ SEMUA KONTEN (profil, skill, pengalaman, proyek)
     ├── render.js         # membangun ruang & studi kasus dari projects.js
     ├── scene.js          # semesta 3D: inti, partikel, 5 portal, kamera
     ├── navigation.js     # router hash, transisi portal, menu, lightbox
     ├── animations.js     # reveal, magnetic button, kursor, tilt, warp
+    ├── icons.js          # ikon UI (Lucide) sebagai SVG inline
     ├── main.js           # urutan boot: loader → welcome → hub
     └── vendor/           # three.js (sudah di-tree-shake), gsap, ScrollTrigger, lenis
 ```
@@ -56,15 +58,15 @@ portfolio/
 
 | URL | Isi |
 |---|---|
-| `#/` | Main Universe (hub 3D) |
-| `#/design` | Creative Design Gallery |
-| `#/uiux` · `#/uiux/classhub` · `#/uiux/ngajiyuk` | UI/UX Design Lab + studi kasus |
-| `#/dev` · `#/dev/<id>` | Development Space + detail proyek |
-| `#/about` · `#/about/skills` · `#/about/experience` | About, Skills, Experience |
-| `#/contact` | Contact |
-| `#/work` | Indeks semua karya |
+| `#/` | Beranda (semesta 3D + menu kartu) |
+| `#/design` | Galeri Desain Grafis |
+| `#/uiux` · `#/uiux/classhub` · `#/uiux/ngajiyuk` | Desain UI/UX + detail proyek |
+| `#/dev` · `#/dev/<id>` | Website & Program + detail proyek |
+| `#/about` · `#/about/skills` · `#/about/experience` | Tentang Saya, Keahlian, Pengalaman |
+| `#/contact` | Kontak |
+| `#/work` | Semua Karya |
 
-Semua bisa dicapai lewat portal 3D **dan** lewat menu/top bar. Link langsung (mis. `…/#/uiux/ngajiyuk`) melewati intro otomatis.
+Semua bisa dicapai lewat objek 3D, lewat 5 kartu menu di Beranda, **dan** lewat menu/bar atas. Di setiap halaman ada tombol **← Beranda**. Link langsung (mis. `…/#/uiux/ngajiyuk`) melewati intro otomatis.
 
 ---
 
@@ -74,15 +76,15 @@ Semua teks dan data ada di **`js/projects.js`**. Field yang `null` / kosong akan
 
 **Yang masih perlu Anda isi / konfirmasi:**
 
-- [ ] `profile.photo` — foto profil (mis. `assets/images/about/profile.webp`, rasio 4:5).
-- [ ] `profile.linkedin`, `profile.github`, `profile.behance` — otomatis tampil di Contact jika diisi.
-- [ ] **CLASSHUB** — `problem`, `process`, `userFlow`, `wireframes`, `screens` (ekspor Figma), `prototype` (link Figma).
-- [ ] **NgajiYuk** — `problem`, `process`, link `prototype` Figma; konfirmasi `role`.
-- [ ] **IUP-Exchange** — ubah `status: 'tbc'` → `'completed'` bila sudah selesai, isi `role`, dan `link` jika masih online.
-- [ ] **NgajiYuk Web Build**, **BC DKV** — konfirmasi `role`; tambahkan `repo` GitHub jika ada.
-- [ ] **Detak Nasional** — screenshot & detail (butuh ekspor database untuk menjalankannya).
-- [ ] **Programming / Database Projects** — screenshot, ERD, deskripsi.
-- [ ] Kategori galeri **Logo Design** & **Brand Identity** masih kosong (tampil "soon").
+- [ ] `profile.photo` — foto profil (mis. `assets/images/about/profile.webp`, rasio 4:5). Selama kosong, tampil monogram "IM".
+- [ ] `profile.linkedin`, `profile.github`, `profile.behance` — otomatis tampil di Kontak jika diisi.
+- [ ] **CLASSHUB** — ekspor layar Figma ke `screens`, link `prototype`. Selama kosong, tampil papan ikon fitur ("Ilustrasi konsep fitur").
+- [ ] **NgajiYuk** — link `prototype` Figma (opsional), `problem`, `process`.
+- [ ] **IUP-Exchange** & **Detak Nasional** — `status` masih `'tbc'` (label status disembunyikan). Ubah ke `'completed'` bila sudah selesai; isi `role` dan `link`.
+- [ ] **Detak Nasional** — screenshot situs belum bisa dibuat karena zip-nya tidak berisi database (`.sql`). Saat ini yang tampil adalah logo & banner aslinya.
+- [ ] Kategori **Identitas Brand** belum ada karyanya, jadi tidak ditampilkan. Kategori muncul otomatis begitu ada karya dengan kategori itu.
+
+Bagian yang datanya kosong (`null` / `''` / `[]`) **otomatis disembunyikan** dari website, jadi pengunjung tidak melihat bagian yang "bolong".
 
 Nilai `status` yang tersedia: `completed`, `prototype`, `concept`, `in-progress`, `tbc` (to be confirmed).
 
@@ -96,8 +98,8 @@ Nilai `status` yang tersedia: `completed`, `prototype`, `concept`, `in-progress`
 
 ## Aksesibilitas & performa
 
-- **Skip Intro**, tombol **Reduce Motion** (tersimpan di browser, dan mengikuti setelan sistem `prefers-reduced-motion`).
-- Navigasi keyboard: Tab ke label portal, panah ← → untuk berpindah portal, Enter untuk masuk, Esc untuk kembali.
+- **Lewati Intro**, tombol **Kurangi animasi** (tersimpan di browser, dan mengikuti setelan sistem `prefers-reduced-motion`).
+- Navigasi keyboard: Tab ke kartu menu, panah ← → untuk berpindah, Enter untuk masuk, Esc untuk kembali ke Beranda.
 - Jika WebGL tidak tersedia, portal berubah menjadi grid kartu biasa — semua konten tetap bisa diakses.
 - Kualitas 3D otomatis turun di perangkat lemah (jumlah partikel, pixel ratio), dan render berhenti saat tab tidak aktif atau saat konten menutupi kanvas.
 - Gambar WebP + `loading="lazy"`; Three.js hanya memuat modul yang dipakai (±148 KB gzip).
@@ -144,5 +146,7 @@ Penggunaan layanan gratis mengikuti ketentuan masing-masing platform (GitHub, Cl
 - [GSAP & ScrollTrigger](https://gsap.com) — GSAP Standard License (gratis, termasuk penggunaan komersial)
 - [Lenis](https://github.com/darkroomengineering/lenis) — MIT
 - Space Grotesk & Inter — SIL Open Font License
+- [Lucide](https://lucide.dev) (ikon UI) — ISC (`assets/icons/LUCIDE-LICENSE`)
+- [Devicon](https://devicon.dev) (logo software) — MIT (`assets/icons/tools/DEVICON-LICENSE`). Logo software adalah merek dagang pemiliknya masing-masing dan dipakai hanya untuk menunjukkan software yang dikuasai.
 
 Seluruh karya desain, screenshot, dan teks © Ikrom Muzadi.

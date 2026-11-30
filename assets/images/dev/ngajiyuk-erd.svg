@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="Inter, Segoe UI, Arial, sans-serif">
+<rect width="1200" height="760" fill="#0d1018"/>
+<defs><pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#A7C8E8" stroke-opacity=".06"/></pattern></defs><rect width="1200" height="760" fill="url(#g)"/>
+<rect x="60" y="60" width="440" height="318" rx="12" fill="#171C27" stroke="#A7C8E8" stroke-opacity=".35"/>
+<path d="M60 72a12 12 0 0 1 12-12h416a12 12 0 0 1 12 12v34h-440z" fill="#315C9B"/>
+<text x="78" y="90" fill="#EEF1F5" font-size="18" font-weight="700">users</text>
+<text x="78" y="128" fill="#A7C8E8" font-size="15" font-weight="600">id</text>
+<text x="270" y="128" fill="#EEF1F5" fill-opacity=".55" font-size="13" font-family="Consolas, monospace">INT</text>
+<text x="482" y="128" fill="#A7C8E8" font-size="12" text-anchor="end" font-family="Consolas, monospace">PK</text>
+<line x1="72" x2="488" y1="140" y2="140" stroke="#A7C8E8" stroke-opacity=".1"/>
+<text x="78" y="162" fill="#EEF1F5" font-size="15" font-weight="400">nama</text>
+<text x="270" y="162" fill="#EEF1F5" fill-opacity=".55" font-size="13" font-family="Consolas, monospace">VARCHAR(100)</text>
+<line x1="72" x2="488" y1="174" y2="174" stroke="#A7C8E8" stroke-opacity=".1"/>
+<text x="78" y="196" fill="#A7C8E8" font-size="15" font-weight="400">email</text>
+<text x="270" y="196" fill="#EEF1F5" fill-opacity=".55" font-size="13" font-family="Consolas, monospace">VARCHAR(100)</text>
+<text x="482" y="196" fill="#A7C8E8" font-size="12" text-anchor="end" font-family="Consolas, monospace">UNIQUE</text>
+<line x1="72" x2="488" y1="208" y2="208" stroke="#A7C8E8" stroke-opacity=".1"/>
+<text x="78" y="230" fill="#A7C8E8" font-size="15" font-weight="400">password</text>
+<text x="270" y="230" fill="#EEF1F5" fill-opacity=".55" font-size="13" font-family="Consolas, monospace">VARCHAR(255)</text>
+<text x="482" y="230" fill="#A7C8E8" font-size="12" text-anchor="end" font-family="Consolas, monospace">hash</text>
+<line x1="72" x2="488" y1="242" y2="242" stroke="#A7C8E8" stroke-opacity=".1"/>
+<text x="78" y="264" fill="#EEF1F5" font-size="15" font-weight="400">created_at</text>
+<text x="270" y="264" fill="#EEF1F5" fill-opacity=".55" font-size="13" font-family="Consolas, monospace">TIMESTAMP</text>
+<line x1="72" x2="488" y1="276" y2="276" stroke="#A7C8E8" stroke-opacity=".1"/>
+<text x="78" y="298" fill="#EEF1F5" font-size="15" font-weight="400">xp</text>
+<text x="270" y="298" fill="#EEF1F5" fill-opacity=".55" font-size="13" font-family="Consolas, monospace">INT</text>
+<line x1="72" x2="488" y1="310" y2="310" stroke="#A7C8E8" stroke-opacity=".1"/>
+<text x="78" y="332" fill="#EEF1F5" font-size="15" font-weight="400">level</text>
+<text x="270" y="332" fill="#EEF1F5" fill-opacity=".55" font-size="13" font-family="Consolas, monospace">INT</text>
+<line x1="72" x2="488" y1="344" y2="344" stroke="#A7C8E8" stroke-opacity=".1"/>
+<text x="78" y="366" fill="#EEF1F5" font-size="15" font-weight="400">foto_profil</text>
+<text x="270" y="366" fill="#EEF1F5" fill-opacity=".55" font-size="13" font-family="Consolas, monospace">VARCHAR(255)</text>
+<rect x="60" y="470" width="440" height="216" rx="12" fill="#171C27" stroke="#A7C8E8" stroke-opacity=".35"/>
+<path d="M60 482a12 12 0 0 1 12-12h416a12 12 0 0 1 12 12v34h-440z" fill="#315C9B"/>
+<text x="78" y="500" fill="#EEF1F5" font-size="18" font-weight="700">catatan</text>
+<text x="78" y="538" fill="#A7C8E8" font-size="15" font-weight="600">id_catatan</text>
+<text x="270" y="538" fill="#EEF1F5" fill-opacity=".55" font-size="13" font-family="Consolas, monospace">INT</text>
+<text x="482" y="538" fill="#A7C8E8" font-size="12" text-anchor="end" font-family="Consolas, monospace">PK</text>
+<line x1="72" x2="488" y1="550" y2="550" stroke="#A7C8E8" stroke-opacity=".1"/>
+<text x="78" y="572" fill="#A7C8E8" font-size="15" font-weight="400">email_user</text>
+<text x="270" y="572" fill="#EEF1F5" fill-opacity=".55" font-size="13" font-family="Consolas, monospace">VARCHAR(100)</text>
+<text x="482" y="572" fill="#A7C8E8" font-size="12" text-anchor="end" font-family="Consolas, monospace">→ users</text>
+<line x1="72" x2="488" y1="584" y2="584" stroke="#A7C8E8" stroke-opacity=".1"/>
+<text x="78" y="606" fill="#EEF1F5" font-size="15" font-weight="400">judul</text>
+<text x="270" y="606" fill="#EEF1F5" fill-opacity=".55" font-size="13" font-family="Consolas, monospace">VARCHAR(100)</text>
+<line x1="72" x2="488" y1="618" y2="618" stroke="#A7C8E8" stroke-opacity=".1"/>
+<text x="78" y="640" fill="#EEF1F5" font-size="15" font-weight="400">isi</text>
+<text x="270" y="640" fill="#EEF1F5" fill-opacity=".55" font-size="13" font-family="Consolas, monospace">TEXT</text>
+<line x1="72" x2="488" y1="652" y2="652" stroke="#A7C8E8" stroke-opacity=".1"/>
+<text x="78" y="674" fill="#EEF1F5" font-size="15" font-weight="400">tanggal</text>
+<text x="270" y="674" fill="#EEF1F5" fill-opacity=".55" font-size="13" font-family="Consolas, monospace">TIMESTAMP</text>
+<rect x="700" y="60" width="440" height="318" rx="12" fill="#171C27" stroke="#A7C8E8" stroke-opacity=".35"/>
+<path d="M700 72a12 12 0 0 1 12-12h416a12 12 0 0 1 12 12v34h-440z" fill="#315C9B"/>
+<text x="718" y="90" fill="#EEF1F5" font-size="18" font-weight="700">materi</text>
+<text x="718" y="128" fill="#A7C8E8" font-size="15" font-weight="600">id_materi</text>
+<text x="910" y="128" fill="#EEF1F5" fill-opacity=".55" font-size="13" font-family="Consolas, monospace">INT</text>
+<text x="1122" y="128" fill="#A7C8E8" font-size="12" text-anchor="end" font-family="Consolas, monospace">PK</text>
+<line x1="712" x2="1128" y1="140" y2="140" stroke="#A7C8E8" stroke-opacity=".1"/>
+<text x="718" y="162" fill="#EEF1F5" font-size="15" font-weight="400">level_materi</text>
+<text x="910" y="162" fill="#EEF1F5" fill-opacity=".55" font-size="13" font-family="Consolas, monospace">INT</text>
+<line x1="712" x2="1128" y1="174" y2="174" stroke="#A7C8E8" stroke-opacity=".1"/>
+<text x="718" y="196" fill="#A7C8E8" font-size="15" font-weight="400">slug</text>
+<text x="910" y="196" fill="#EEF1F5" fill-opacity=".55" font-size="13" font-family="Consolas, monospace">VARCHAR(50)</text>
+<text x="1122" y="196" fill="#A7C8E8" font-size="12" text-anchor="end" font-family="Consolas, monospace">dirujuk kuis</text>
+<line x1="712" x2="1128" y1="208" y2="208" stroke="#A7C8E8" stroke-opacity=".1"/>
+<text x="718" y="230" fill="#EEF1F5" font-size="15" font-weight="400">judul_halaman</text>
+<text x="910" y="230" fill="#EEF1F5" fill-opacity=".55" font-size="13" font-family="Consolas, monospace">VARCHAR(100)</text>
+<line x1="712" x2="1128" y1="242" y2="242" stroke="#A7C8E8" stroke-opacity=".1"/>
+<text x="718" y="264" fill="#EEF1F5" font-size="15" font-weight="400">judul_konten</text>
+<text x="910" y="264" fill="#EEF1F5" fill-opacity=".55" font-size="13" font-family="Consolas, monospace">VARCHAR(100)</text>
+<line x1="712" x2="1128" y1="276" y2="276" stroke="#A7C8E8" stroke-opacity=".1"/>
+<text x="718" y="298" fill="#EEF1F5" font-size="15" font-weight="400">ikon</text>
+<text x="910" y="298" fill="#EEF1F5" fill-opacity=".55" font-size="13" font-family="Consolas, monospace">VARCHAR(50)</text>
+<line x1="712" x2="1128" y1="310" y2="310" stroke="#A7C8E8" stroke-opacity=".1"/>
+<text x="718" y="332" fill="#EEF1F5" font-size="15" font-weight="400">p1</text>
+<text x="910" y="332" fill="#EEF1F5" fill-opacity=".55" font-size="13" font-family="Consolas, monospace">TEXT</text>
+<line x1="712" x2="1128" y1="344" y2="344" stroke="#A7C8E8" stroke-opacity=".1"/>
+<text x="718" y="366" fill="#EEF1F5" font-size="15" font-weight="400">p2</text>
+<text x="910" y="366" fill="#EEF1F5" fill-opacity=".55" font-size="13" font-family="Consolas, monospace">TEXT</text>
+<rect x="700" y="470" width="440" height="216" rx="12" fill="#171C27" stroke="#A7C8E8" stroke-opacity=".35"/>
+<path d="M700 482a12 12 0 0 1 12-12h416a12 12 0 0 1 12 12v34h-440z" fill="#315C9B"/>
+<text x="718" y="500" fill="#EEF1F5" font-size="18" font-weight="700">kuis</text>
+<text x="718" y="538" fill="#A7C8E8" font-size="15" font-weight="600">id_kuis</text>
+<text x="910" y="538" fill="#EEF1F5" fill-opacity=".55" font-size="13" font-family="Consolas, monospace">INT</text>
+<text x="1122" y="538" fill="#A7C8E8" font-size="12" text-anchor="end" font-family="Consolas, monospace">PK</text>
+<line x1="712" x2="1128" y1="550" y2="550" stroke="#A7C8E8" stroke-opacity=".1"/>
+<text x="718" y="572" fill="#A7C8E8" font-size="15" font-weight="400">materi_slug</text>
+<text x="910" y="572" fill="#EEF1F5" fill-opacity=".55" font-size="13" font-family="Consolas, monospace">VARCHAR(50)</text>
+<text x="1122" y="572" fill="#A7C8E8" font-size="12" text-anchor="end" font-family="Consolas, monospace">→ materi</text>
+<line x1="712" x2="1128" y1="584" y2="584" stroke="#A7C8E8" stroke-opacity=".1"/>
+<text x="718" y="606" fill="#EEF1F5" font-size="15" font-weight="400">pertanyaan</text>
+<text x="910" y="606" fill="#EEF1F5" fill-opacity=".55" font-size="13" font-family="Consolas, monospace">TEXT</text>
+<line x1="712" x2="1128" y1="618" y2="618" stroke="#A7C8E8" stroke-opacity=".1"/>
+<text x="718" y="640" fill="#EEF1F5" font-size="15" font-weight="400">opsi_a … opsi_d</text>
+<text x="910" y="640" fill="#EEF1F5" fill-opacity=".55" font-size="13" font-family="Consolas, monospace">VARCHAR(255)</text>
+<line x1="712" x2="1128" y1="652" y2="652" stroke="#A7C8E8" stroke-opacity=".1"/>
+<text x="718" y="674" fill="#EEF1F5" font-size="15" font-weight="400">kunci_jawaban</text>
+<text x="910" y="674" fill="#EEF1F5" fill-opacity=".55" font-size="13" font-family="Consolas, monospace">VARCHAR(1)</text>
+<path d="M60 191.0H30V567.0H60" fill="none" stroke="#A7C8E8" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="22" y="379.0" fill="#A7C8E8" font-size="13" text-anchor="end" transform="rotate(-90 22 379.0)">menulis</text>
+<text x="54" y="185.0" fill="#EEF1F5" font-size="13" text-anchor="end">1</text><text x="54" y="561.0" fill="#EEF1F5" font-size="13" text-anchor="end">N</text>
+<path d="M700 191.0H670V567.0H700" fill="none" stroke="#A7C8E8" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="662" y="379.0" fill="#A7C8E8" font-size="13" text-anchor="end" transform="rotate(-90 662 379.0)">memiliki</text>
+<text x="694" y="185.0" fill="#EEF1F5" font-size="13" text-anchor="end">1</text><text x="694" y="561.0" fill="#EEF1F5" font-size="13" text-anchor="end">N</text>
+<text x="1140" y="740" fill="#EEF1F5" fill-opacity=".45" font-size="13" text-anchor="end">ERD database NgajiYuk (MySQL) · relasi logis antar kolom, tanpa foreign key</text>
+</svg>

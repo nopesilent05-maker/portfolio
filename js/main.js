@@ -3,7 +3,7 @@
    loader → (welcome → intro flight | deep link) → hub, plus global toggles
    ========================================================================= */
 import { createUniverse, webglAvailable } from './scene.js';
-import { renderRooms, renderPortalUI } from './render.js';
+import { renderRooms, renderHubUI, icon } from './render.js';
 import { initNavigation, parseRoute } from './navigation.js';
 import { introReveal, introExit, initCursor, initMagnetic, isReduced } from './animations.js';
 
@@ -44,7 +44,8 @@ function initMotionToggle(scene) {
   const sync = () => {
     const reduced = isReduced();
     btn.setAttribute('aria-pressed', String(reduced));
-    btn.title = reduced ? 'Motion is reduced — click for full motion' : 'Reduce motion';
+    btn.title = reduced ? 'Animasi sedang dikurangi — klik untuk animasi penuh' : 'Kurangi animasi';
+    btn.querySelector('.util-btn__label').textContent = reduced ? 'Animasi dikurangi' : 'Kurangi animasi';
     scene?.setReducedMotion(reduced);
   };
   btn.addEventListener('click', () => {
@@ -53,7 +54,7 @@ function initMotionToggle(scene) {
     try { localStorage.setItem('motion', next); } catch { /* private mode */ }
     sync();
     document.dispatchEvent(new CustomEvent('motionchange'));
-    $('#announcer').textContent = next === 'reduced' ? 'Reduced motion on' : 'Full motion on';
+    $('#announcer').textContent = next === 'reduced' ? 'Animasi dikurangi' : 'Animasi penuh';
   });
   window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', (e) => {
     let saved = null; try { saved = localStorage.getItem('motion'); } catch { /* */ }
@@ -74,12 +75,14 @@ function initNebula() {
 
 /* ------------------------------------------------------------ boot */
 async function boot() {
-  setProgress(0.06, 'Rendering content');
+  setProgress(0.06, 'Menyiapkan konten');
   renderRooms($('#main-content'));
-  renderPortalUI($('#portal-labels'), $('#hub-map'));
+  renderHubUI($('#portal-labels'), $('#dock'));
+  document.querySelectorAll('[data-ico]').forEach((el) => { el.innerHTML = icon(el.dataset.ico); });
+  $('#back-btn .back-btn__ico').innerHTML = icon('arrow-left');
 
   await Promise.race([document.fonts?.ready, wait(2500)]);
-  setProgress(0.22, 'Fonts ready');
+  setProgress(0.22, 'Memuat huruf');
 
   if (window.gsap && window.ScrollTrigger) window.gsap.registerPlugin(window.ScrollTrigger);
 
@@ -95,13 +98,13 @@ async function boot() {
       });
       await Promise.race([scene.ready, wait(8000)]);
     } catch (err) {
-      console.warn('[universe] WebGL scene failed, using the 2D fallback.', err);
+      console.warn('[universe] WebGL gagal, memakai tampilan sederhana.', err);
       scene = null;
     }
   }
   if (!scene) {
     html.classList.add('no-webgl');
-    setProgress(0.9, 'WebGL unavailable — loading the 2D view');
+    setProgress(0.9, 'Menyiapkan tampilan sederhana');
   }
 
   const nav = initNavigation({ scene, setMode });
@@ -110,7 +113,7 @@ async function boot() {
   initMagnetic();
   initNebula();
 
-  setProgress(1, 'Ready');
+  setProgress(1, 'Siap!');
   await wait(isReduced() ? 100 : 550);
   body.classList.remove('is-loading');
 
@@ -129,7 +132,6 @@ async function boot() {
   const toHub = () => {
     setMode('hub');
     if (location.hash !== '#/') history.replaceState(null, '', '#/');
-    nav.setPanel(null);
   };
 
   $('#enter-btn').addEventListener('click', async () => {
@@ -138,13 +140,13 @@ async function boot() {
     setMode('intro');
     if (scene) await scene.playIntro();
     toHub();
-    document.querySelector('.portal-label')?.focus({ preventScroll: true });
+    document.querySelector('.dock-card')?.focus({ preventScroll: true });
   });
 
   $('#skip-btn').addEventListener('click', () => {
     scene?.skipIntro();
     toHub();
-    document.querySelector('.portal-label')?.focus({ preventScroll: true });
+    document.querySelector('.dock-card')?.focus({ preventScroll: true });
   });
 }
 

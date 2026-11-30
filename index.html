@@ -1,15 +1,16 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="id" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Ikrom Muzadi — Creative Designer &amp; Developer</title>
-  <meta name="description" content="Portfolio of Ikrom Muzadi, a creative designer and developer from Bogor, Indonesia — graphic design, UI/UX design and web development, explored as an abstract digital universe.">
+  <title>Ikrom Muzadi — Desainer Kreatif &amp; Developer</title>
+  <meta name="description" content="Portofolio Ikrom Muzadi, desainer kreatif dan developer dari Bogor — desain grafis, desain UI/UX, dan pembuatan website.">
   <meta name="theme-color" content="#090B10">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Ikrom Muzadi — Creative Designer & Developer">
-  <meta property="og:description" content="Turning Ideas Into Creative Digital Experiences. Graphic design, UI/UX and web development.">
+  <meta property="og:title" content="Ikrom Muzadi — Desainer Kreatif & Developer">
+  <meta property="og:description" content="Mengubah Ide Menjadi Pengalaman Digital yang Kreatif. Desain grafis, UI/UX, dan pengembangan web.">
   <meta property="og:image" content="assets/images/og-cover.jpg">
+  <meta property="og:locale" content="id_ID">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -18,14 +19,14 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/components.css">
   <script>
-    // Runs before paint: JS flag + saved motion preference (avoids a flash of animation).
+    // Dijalankan sebelum tampil: penanda JS + preferensi animasi yang tersimpan.
     (function () {
       var d = document.documentElement; d.classList.remove('no-js'); d.classList.add('js');
       var saved = null; try { saved = localStorage.getItem('motion'); } catch (e) {}
       var reduce = saved ? saved === 'reduced' : window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       d.dataset.motion = reduce ? 'reduced' : 'full';
-      if (location.hash.length > 2) d.classList.add('deep-link');
     })();
   </script>
   <script src="js/vendor/gsap.min.js" defer></script>
@@ -34,9 +35,9 @@
   <script type="module" src="js/main.js"></script>
 </head>
 <body class="is-loading" data-mode="welcome">
-  <a class="skip-link" href="#main-content">Skip to content</a>
+  <a class="skip-link" href="#main-content">Langsung ke konten</a>
 
-  <!-- ============ Universe (WebGL) + atmosphere ============ -->
+  <!-- ============ Semesta 3D (WebGL) + atmosfer ============ -->
   <div class="nebula" aria-hidden="true"><i></i><i></i><i></i></div>
   <canvas id="universe" class="universe" aria-hidden="true"></canvas>
   <div class="atmos" aria-hidden="true"><div class="vignette"></div><div class="grain"></div></div>
@@ -44,146 +45,140 @@
   <!-- ============ Loader ============ -->
   <div class="loader" id="loader" role="status" aria-live="polite">
     <div class="loader__inner">
-      <p class="loader__label mono">IM / Universe</p>
+      <p class="loader__label mono">Ikrom Muzadi · Portofolio</p>
       <p class="loader__count"><span id="loader-num">0</span><sup>%</sup></p>
       <div class="loader__bar" aria-hidden="true"><i id="loader-bar"></i></div>
-      <p class="loader__step mono" id="loader-step">Preparing</p>
+      <p class="loader__step" id="loader-step">Menyiapkan…</p>
     </div>
   </div>
 
-  <!-- ============ Welcome / entry ============ -->
+  <!-- ============ Halaman pembuka ============ -->
   <section class="welcome" id="welcome" aria-labelledby="welcome-name">
     <div class="welcome__grid">
-      <p class="welcome__meta mono" data-intro><span>Portfolio</span><span>Bogor, ID</span><span>&copy; 2026</span></p>
+      <p class="welcome__meta mono" data-intro><span>Portofolio</span><span>Bogor, Indonesia</span><span>&copy; 2026</span></p>
       <h1 class="welcome__name" id="welcome-name">
         <span class="line"><span class="line__in" data-intro-line>Ikrom</span></span>
         <span class="line line--indent"><span class="line__in" data-intro-line>Muzadi</span></span>
       </h1>
       <div class="welcome__copy">
-        <p class="welcome__role" data-intro>Creative Designer &amp; Developer</p>
-        <p class="welcome__tagline" data-intro>Turning Ideas Into Creative Digital&nbsp;Experiences.</p>
+        <p class="welcome__role" data-intro>Desainer Kreatif &amp; Developer</p>
+        <p class="welcome__tagline" data-intro>Mengubah Ide Menjadi Pengalaman Digital yang&nbsp;Kreatif.</p>
       </div>
       <div class="welcome__actions" data-intro>
-        <button class="btn btn--primary magnetic" id="enter-btn" type="button">
-          <span class="btn__label">Enter Experience</span><span class="btn__icon" aria-hidden="true">→</span>
+        <button class="btn btn--primary btn--lg magnetic" id="enter-btn" type="button">
+          <span class="btn__label">Mulai Jelajahi</span><span class="btn__icon" aria-hidden="true">→</span>
         </button>
-        <button class="btn btn--ghost" id="skip-btn" type="button">Skip Intro</button>
+        <button class="btn btn--ghost btn--lg" id="skip-btn" type="button">Lewati Intro</button>
       </div>
-      <p class="welcome__hint mono" data-intro>Graphic Design · UI/UX · Web Development · Multimedia</p>
+      <p class="welcome__hint" data-intro>Desain Grafis · Desain UI/UX · Website · Multimedia</p>
     </div>
   </section>
 
-  <!-- ============ Top bar (always available) ============ -->
+  <!-- ============ Bar atas (selalu ada) ============ -->
   <header class="topbar" id="topbar">
-    <a class="brand" href="#/" aria-label="Ikrom Muzadi — back to the Main Universe">
+    <a class="brand" href="#/" aria-label="Ikrom Muzadi — ke Beranda">
       <span class="brand__mark" aria-hidden="true">IM</span>
-      <span class="brand__text"><b>Ikrom Muzadi</b><small>Creative Designer &amp; Developer</small></span>
+      <span class="brand__text"><b>Ikrom Muzadi</b><small>Desainer Kreatif &amp; Developer</small></span>
     </a>
-    <nav class="crumbs mono" aria-label="You are here">
-      <ol id="crumbs"><li><a href="#/">Universe</a></li></ol>
-    </nav>
-    <nav class="topnav" aria-label="Primary">
-      <a href="#/about" data-nav="about">About</a>
-      <a href="#/work" data-nav="work">Portfolio</a>
-      <a href="#/about/skills" data-nav="skills">Skills</a>
-      <a href="#/about/experience" data-nav="experience">Experience</a>
-      <a href="#/contact" data-nav="contact">Contact</a>
+    <a class="back-btn" id="back-btn" href="#/"><span class="back-btn__ico" aria-hidden="true"></span><span>Beranda</span></a>
+    <p class="page-name" id="page-name" aria-live="polite"></p>
+    <nav class="topnav" aria-label="Menu utama">
+      <a href="#/about" data-nav="about">Tentang</a>
+      <a href="#/work" data-nav="work">Karya</a>
+      <a href="#/about/skills" data-nav="skills">Keahlian</a>
+      <a href="#/about/experience" data-nav="experience">Pengalaman</a>
+      <a href="#/contact" data-nav="contact">Kontak</a>
     </nav>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
       <span class="menu-btn__label">Menu</span><span class="menu-btn__icon" aria-hidden="true"><i></i><i></i></span>
     </button>
   </header>
 
-  <!-- ============ Hub HUD ============ -->
-  <div class="hub" id="hub" aria-label="Main Universe">
-    <h2 class="sr-only" id="hub-title">Main Universe — choose a sector</h2>
-    <div class="portal-labels" id="portal-labels" role="list" aria-labelledby="hub-title"></div>
-
-    <aside class="hub__panel" id="hub-panel" aria-live="polite">
-      <p class="hub__index mono" id="hub-index">00 / 05</p>
-      <p class="hub__title" id="hub-name">Main Universe</p>
-      <p class="hub__desc" id="hub-desc">Five sectors, one universe. Drag to look around, scroll to travel between sectors, click a portal to enter.</p>
-      <a class="hub__enter link-arrow" id="hub-enter" href="#/work">View all work</a>
-    </aside>
-
-    <nav class="hub__map" aria-label="Sector map">
-      <ol id="hub-map"></ol>
+  <!-- ============ Beranda (hub) ============ -->
+  <div class="hub" id="hub">
+    <div class="hub__greet">
+      <p class="hub__hello">Halo, selamat datang <span aria-hidden="true">👋</span></p>
+      <h2 class="hub__title" id="hub-title">Mau lihat apa dulu?</h2>
+      <p class="hub__desc"><span class="hint-desktop">Klik salah satu objek yang melayang, atau pilih menu di bawah.</span><span class="hint-touch">Pilih salah satu menu di bawah.</span></p>
+    </div>
+    <div class="portal-labels" id="portal-labels" aria-hidden="true"></div>
+    <nav class="dock" aria-labelledby="hub-title">
+      <ol class="dock__list" id="dock"></ol>
+      <a class="dock__all" href="#/work">Lihat semua karya dalam satu daftar →</a>
     </nav>
-
-    <p class="hub__hint mono" id="hub-hint"><span class="hint-desktop">Drag to explore · Scroll to travel · Click a portal</span><span class="hint-touch">Tap a portal to enter · Menu for direct links</span></p>
   </div>
 
-  <!-- ============ Utility controls ============ -->
+  <!-- ============ Pengaturan kecil ============ -->
   <div class="utils" id="utils">
-    <button class="util-btn" id="motion-btn" type="button" aria-pressed="false" title="Reduce motion">
-      <span class="util-btn__dot" aria-hidden="true"></span><span class="util-btn__label">Reduce motion</span>
+    <button class="util-btn" id="motion-btn" type="button" aria-pressed="false">
+      <span class="util-btn__dot" aria-hidden="true"></span><span class="util-btn__label">Kurangi animasi</span>
     </button>
   </div>
 
-  <!-- ============ Menu overlay ============ -->
+  <!-- ============ Menu ============ -->
   <div class="menu" id="menu" hidden>
     <div class="menu__bg" aria-hidden="true"></div>
-    <nav class="menu__inner" aria-label="Site menu">
-      <p class="menu__eyebrow mono">Direct navigation</p>
+    <nav class="menu__inner" aria-label="Menu situs">
+      <p class="menu__eyebrow">Mau ke mana?</p>
       <ol class="menu__list">
-        <li><a href="#/about"><span class="mono">01</span><b>About</b></a></li>
+        <li><a href="#/"><span class="menu__ico" data-ico="house"></span><b>Beranda</b></a></li>
+        <li><a href="#/about"><span class="menu__ico" data-ico="user-round"></span><b>Tentang Saya</b></a></li>
         <li class="menu__group">
-          <a href="#/work"><span class="mono">02</span><b>Portfolio</b></a>
+          <a href="#/work"><span class="menu__ico" data-ico="layers"></span><b>Karya</b></a>
           <ul class="menu__sub">
-            <li><a href="#/design">Creative Design Gallery</a></li>
-            <li><a href="#/uiux">UI/UX Design Lab</a></li>
-            <li><a href="#/dev">Development Space</a></li>
+            <li><a href="#/design">Desain Grafis</a></li>
+            <li><a href="#/uiux">Desain UI/UX</a></li>
+            <li><a href="#/dev">Website &amp; Program</a></li>
           </ul>
         </li>
-        <li><a href="#/about/skills"><span class="mono">03</span><b>Skills</b></a></li>
-        <li><a href="#/about/experience"><span class="mono">04</span><b>Experience</b></a></li>
-        <li><a href="#/contact"><span class="mono">05</span><b>Contact</b></a></li>
+        <li><a href="#/about/skills"><span class="menu__ico" data-ico="wrench"></span><b>Keahlian</b></a></li>
+        <li><a href="#/about/experience"><span class="menu__ico" data-ico="briefcase"></span><b>Pengalaman</b></a></li>
+        <li><a href="#/contact"><span class="menu__ico" data-ico="mail"></span><b>Kontak</b></a></li>
       </ol>
       <div class="menu__foot">
-        <a class="btn btn--ghost" href="#/">← Back to Main Universe</a>
-        <p class="mono" id="menu-contact"></p>
+        <p id="menu-contact"></p>
       </div>
     </nav>
   </div>
 
-  <!-- ============ Rooms (sectors) — rendered from js/projects.js ============ -->
+  <!-- ============ Halaman-halaman — dibuat dari js/projects.js ============ -->
   <main id="main-content" class="rooms" tabindex="-1"></main>
 
-  <!-- ============ Project detail (case study) ============ -->
+  <!-- ============ Detail proyek ============ -->
   <dialog class="detail" id="detail" aria-labelledby="detail-title">
     <div class="detail__bar">
-      <button class="btn btn--ghost btn--sm" type="button" data-close-detail>← Back</button>
-      <p class="detail__crumb mono" id="detail-crumb"></p>
-      <button class="icon-btn" type="button" data-close-detail aria-label="Close project"><span aria-hidden="true">×</span></button>
+      <button class="btn btn--ghost btn--sm" type="button" data-close-detail><span data-ico="arrow-left"></span> Kembali</button>
+      <p class="detail__crumb" id="detail-crumb"></p>
+      <button class="icon-btn" type="button" data-close-detail aria-label="Tutup detail proyek"><span aria-hidden="true">×</span></button>
     </div>
     <div class="detail__scroll" id="detail-scroll"></div>
   </dialog>
 
-  <!-- ============ Lightbox ============ -->
-  <dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+  <!-- ============ Penampil gambar ============ -->
+  <dialog class="lightbox" id="lightbox" aria-label="Penampil gambar">
     <figure class="lightbox__figure">
       <div class="lightbox__stage"><img id="lb-img" alt=""><span class="lightbox__spinner" aria-hidden="true"></span></div>
       <figcaption class="lightbox__caption">
-        <span class="mono" id="lb-count"></span>
+        <span class="lightbox__count" id="lb-count"></span>
         <b id="lb-title"></b>
         <span id="lb-alt"></span>
       </figcaption>
     </figure>
-    <button class="icon-btn lightbox__nav lightbox__nav--prev" type="button" id="lb-prev" aria-label="Previous image">←</button>
-    <button class="icon-btn lightbox__nav lightbox__nav--next" type="button" id="lb-next" aria-label="Next image">→</button>
-    <button class="icon-btn lightbox__close" type="button" id="lb-close" aria-label="Close image viewer">×</button>
+    <button class="icon-btn lightbox__nav lightbox__nav--prev" type="button" id="lb-prev" aria-label="Gambar sebelumnya">←</button>
+    <button class="icon-btn lightbox__nav lightbox__nav--next" type="button" id="lb-next" aria-label="Gambar berikutnya">→</button>
+    <button class="lightbox__close" type="button" id="lb-close"><span aria-hidden="true">×</span> Tutup</button>
   </dialog>
 
-  <!-- ============ Transition + cursor ============ -->
-  <div class="warp" id="warp" aria-hidden="true"><div class="warp__ring"></div><p class="warp__label mono" id="warp-label"></p></div>
+  <!-- ============ Transisi + kursor ============ -->
+  <div class="warp" id="warp" aria-hidden="true"><div class="warp__ring"></div><p class="warp__label" id="warp-label"></p></div>
   <div class="cursor" id="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"><span class="cursor__text" id="cursor-text"></span></div></div>
   <p class="sr-only" id="announcer" aria-live="polite"></p>
 
   <noscript>
     <div class="noscript">
-      <h1>Ikrom Muzadi — Creative Designer &amp; Developer</h1>
-      <p>This portfolio is an interactive experience and needs JavaScript. You can still reach me:</p>
-      <p><a href="mailto:ikrommuzadi05@gmail.com">ikrommuzadi05@gmail.com</a> · <a href="https://wa.me/6287762337692">WhatsApp</a> · <a href="assets/docs/CV-Ikrom-Muzadi.pdf">Download CV</a></p>
+      <h1>Ikrom Muzadi — Desainer Kreatif &amp; Developer</h1>
+      <p>Portofolio ini interaktif dan membutuhkan JavaScript. Anda tetap bisa menghubungi saya:</p>
+      <p><a href="mailto:ikrommuzadi05@gmail.com">ikrommuzadi05@gmail.com</a> · <a href="https://wa.me/6287762337692">WhatsApp</a> · <a href="assets/docs/CV-Ikrom-Muzadi.pdf">Unduh CV</a></p>
     </div>
   </noscript>
 </body>

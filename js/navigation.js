@@ -1,8 +1,8 @@
 /* =========================================================================
-   navigation.js — hybrid navigation
-   Hash router (#/, #/design, #/uiux/classhub, #/about/skills …) that drives
-   both the 3D universe (camera flights, portals) and the HTML layers
-   (rooms, case studies, lightbox, menu, breadcrumb).
+   navigation.js — navigasi hybrid
+   Router hash (#/, #/design, #/uiux/classhub, #/about/skills …) yang
+   menggerakkan semesta 3D (kamera, portal) sekaligus lapisan HTML
+   (halaman, detail proyek, penampil gambar, menu, nama halaman).
    ========================================================================= */
 import { SECTORS, PORTAL_ORDER, renderCaseStudy, findWork, getProject, profile } from './render.js';
 import { activateRoom, deactivateRoom, scrollRoomTo, warpIn, warpOut, fadeCover, isReduced, cursorLabel } from './animations.js';
@@ -10,7 +10,8 @@ import { activateRoom, deactivateRoom, scrollRoomTo, warpIn, warpOut, fadeCover,
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const gsap = () => window.gsap;
-const BASE_TITLE = 'Ikrom Muzadi — Creative Designer & Developer';
+const BASE_TITLE = 'Ikrom Muzadi — Desainer Kreatif & Developer';
+const SECTION_NAMES = { profil: 'Profil', skills: 'Keahlian', experience: 'Pengalaman' };
 
 export function parseRoute(hash = location.hash) {
   const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
@@ -29,25 +30,25 @@ export function initNavigation({ scene, setMode }) {
   const lightbox = $('#lightbox');
   const menu = $('#menu'); const menuBtn = $('#menu-btn');
   const announcer = $('#announcer');
-  let current = null;            // open room id
+  const pageName = $('#page-name');
+  let current = null;            // halaman yang sedang terbuka
   let currentProject = null;
   let queue = Promise.resolve();
-  let focusIndex = -1;
 
-  /* ---------------------------------------------------------- breadcrumb */
-  function setCrumbs(route, projectTitle) {
-    const items = ['<li><a href="#/">Universe</a></li>'];
-    if (route.room) items.push(`<li><a href="#/${route.room}">${SECTORS[route.room].label}</a></li>`);
-    if (projectTitle) items.push(`<li><span>${projectTitle}</span></li>`);
-    if (route.section) items.push(`<li><span>${route.section[0].toUpperCase() + route.section.slice(1)}</span></li>`);
-    $('#crumbs').innerHTML = items.join('');
+  /* ---------------------------------------------------------- nama halaman */
+  function setPage(route, projectTitle) {
+    const parts = [];
+    if (route.room) parts.push(SECTORS[route.room].label);
+    if (projectTitle) parts.push(projectTitle);
+    else if (route.section && SECTION_NAMES[route.section]) parts.push(SECTION_NAMES[route.section]);
+    pageName.textContent = parts.join(' · ');
     const navKey = route.section === 'skills' || route.section === 'experience' ? route.section
       : ['design', 'uiux', 'dev', 'work'].includes(route.room) ? 'work' : route.room;
     $$('.topnav a').forEach((a) => a.setAttribute('aria-current', String(a.dataset.nav === navKey)));
     document.title = route.room ? `${projectTitle || SECTORS[route.room].label} — Ikrom Muzadi` : BASE_TITLE;
   }
 
-  /* ---------------------------------------------------------- rooms */
+  /* ---------------------------------------------------------- halaman */
   function showRoom(id) {
     const el = rooms[id];
     Object.values(rooms).forEach((r) => { if (r !== el) r.classList.remove('is-open'); });
@@ -55,11 +56,13 @@ export function initNavigation({ scene, setMode }) {
     el.querySelector('[data-scroll]').scrollTop = 0;
     current = id; setMode('room');
     activateRoom(el, {
-      onScroll: (y, h) => scene?.setRoomScroll(Math.min(y / h, 1.6), y > h + 360),
+      onScroll: (y, h) => {
+        scene?.setRoomScroll(Math.min(y / h, 1.6), y > h + 360);
+        el.classList.toggle('is-scrolled', y > 40);
+      },
     });
-    const title = el.querySelector(`#room-${id}-title`);
-    title?.focus({ preventScroll: true });
-    announcer.textContent = `Entered ${SECTORS[id].label}`;
+    el.querySelector(`#room-${id}-title`)?.focus({ preventScroll: true });
+    announcer.textContent = `Membuka halaman ${SECTORS[id].label}`;
   }
 
   function hideRoom() {
@@ -68,19 +71,18 @@ export function initNavigation({ scene, setMode }) {
     const el = rooms[current];
     const g = gsap();
     if (g && !isReduced()) {
-      g.to(el, { opacity: 0, duration: 0.45, ease: 'power2.in', onComplete: () => { el.classList.remove('is-open'); g.set(el, { opacity: 1 }); } });
+      g.to(el, { opacity: 0, duration: 0.4, ease: 'power2.in', onComplete: () => { el.classList.remove('is-open'); g.set(el, { opacity: 1 }); } });
     } else el.classList.remove('is-open');
     current = null;
   }
 
   async function travelTo(id) {
     const from = current;
-    const reduced = isReduced();
-    if (!from && scene && !reduced) {
-      // hub → room: camera flies into the portal, then a warp covers the cut
+    if (!from && scene && !isReduced() && PORTAL_ORDER.includes(id)) {
+      // dari beranda: kamera terbang masuk ke objek, lalu layar berganti
       const pos = scene.screenPosition(id);
       const flight = scene.enter(id);
-      await new Promise((r) => setTimeout(r, 650));
+      await new Promise((r) => setTimeout(r, 500));
       await warpIn({ ...pos, label: SECTORS[id].label });
       await flight;
       showRoom(id);
@@ -102,12 +104,11 @@ export function initNavigation({ scene, setMode }) {
     hideRoom();
     setMode('hub');
     if (scene) await scene.exitToHub();
-    const label = $(`.portal-label[data-portal="${was}"]`);
-    label?.focus({ preventScroll: true });
-    announcer.textContent = 'Back in the Main Universe';
+    $(`.dock-card[data-dock="${was}"]`)?.focus({ preventScroll: true });
+    announcer.textContent = 'Kembali ke Beranda';
   }
 
-  /* ---------------------------------------------------------- case study dialog */
+  /* ---------------------------------------------------------- detail proyek */
   function openDetail(area, id) {
     const res = renderCaseStudy(area, id);
     if (!res) { location.replace(`#/${area}`); return; }
@@ -118,22 +119,20 @@ export function initNavigation({ scene, setMode }) {
     if (!detail.open) {
       detail.showModal();
       const g = gsap();
-      if (g && !isReduced()) {
-        g.fromTo(detail, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.9, ease: 'expo.inOut' });
-      }
+      if (g && !isReduced()) g.fromTo(detail, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: 'expo.inOut' });
     }
     animateDetail();
     $('#detail-title', detail)?.focus({ preventScroll: true });
-    setCrumbs({ room: area }, res.project.title.split(' — ')[0]);
+    setPage({ room: area }, res.project.title.split(' — ')[0]);
   }
 
   function animateDetail() {
     const g = gsap(); if (!g || isReduced()) return;
-    g.fromTo($$('.cs-hero__title .w > span', detail), { yPercent: 115 }, { yPercent: 0, duration: 1.2, ease: 'expo.out', stagger: 0.06, delay: 0.35 });
-    g.fromTo($$('[data-cs]', detail), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', stagger: 0.07, delay: 0.55 });
+    g.fromTo($$('.cs-hero__title .w > span', detail), { yPercent: 115 }, { yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: 0.06, delay: 0.3 });
+    g.fromTo($$('[data-cs]', detail), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', stagger: 0.07, delay: 0.45 });
     const io = new IntersectionObserver((es) => es.forEach((e) => {
-      if (e.isIntersecting) { g.fromTo(e.target, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out' }); io.unobserve(e.target); }
-    }), { root: detailScroll, threshold: 0.08 });
+      if (e.isIntersecting) { g.fromTo(e.target, { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }); io.unobserve(e.target); }
+    }), { root: detailScroll, threshold: 0.05 });
     $$('.cs-section', detail).forEach((s) => { s.style.opacity = 0; io.observe(s); });
   }
 
@@ -142,7 +141,7 @@ export function initNavigation({ scene, setMode }) {
     currentProject = null;
     const g = gsap();
     if (g && !isReduced() && !instant) {
-      g.to(detail, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.7, ease: 'expo.inOut', onComplete: () => { detail.close(); g.set(detail, { clipPath: 'none' }); } });
+      g.to(detail, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.6, ease: 'expo.inOut', onComplete: () => { detail.close(); g.set(detail, { clipPath: 'none' }); } });
     } else detail.close();
   }
 
@@ -156,7 +155,7 @@ export function initNavigation({ scene, setMode }) {
     }
   });
 
-  /* ---------------------------------------------------------- lightbox */
+  /* ---------------------------------------------------------- penampil gambar */
   const lb = { items: [], i: 0, title: '', trigger: null };
   const lbImg = $('#lb-img');
   function lbShow(i) {
@@ -167,10 +166,9 @@ export function initNavigation({ scene, setMode }) {
     lbImg.src = it.src; lbImg.alt = it.alt;
     $('#lb-title').textContent = lb.title;
     $('#lb-alt').textContent = it.alt;
-    $('#lb-count').textContent = `${String(lb.i + 1).padStart(2, '0')} / ${String(lb.items.length).padStart(2, '0')}`;
     const multi = lb.items.length > 1;
+    $('#lb-count').textContent = multi ? `Gambar ${lb.i + 1} dari ${lb.items.length}` : '';
     $('#lb-prev').hidden = !multi; $('#lb-next').hidden = !multi;
-    // preload neighbour
     if (multi) { const n = new Image(); n.src = lb.items[(lb.i + 1) % lb.items.length].src; }
   }
   function openLightbox(items, i, title, trigger) {
@@ -178,7 +176,7 @@ export function initNavigation({ scene, setMode }) {
     lbShow(i);
     lightbox.showModal();
     const g = gsap();
-    if (g && !isReduced()) g.fromTo(lightbox, { opacity: 0 }, { opacity: 1, duration: 0.4 });
+    if (g && !isReduced()) g.fromTo(lightbox, { opacity: 0 }, { opacity: 1, duration: 0.35 });
     $('#lb-close').focus({ preventScroll: true });
   }
   lightbox.addEventListener('close', () => lb.trigger?.focus({ preventScroll: true }));
@@ -199,7 +197,7 @@ export function initNavigation({ scene, setMode }) {
     openLightbox(w.images.map((im) => ({ src: im.lg, alt: im.alt })), 0, w.title, trigger);
   }
 
-  /* ---------------------------------------------------------- gallery + work index */
+  /* ---------------------------------------------------------- galeri + semua karya */
   const gallery = $('#gallery');
   $('#room-design').addEventListener('click', (e) => {
     const card = e.target.closest('[data-work]');
@@ -209,45 +207,31 @@ export function initNavigation({ scene, setMode }) {
     const f = chip.dataset.filter;
     $$('[data-filter]').forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
     const cards = $$('.work-card', gallery);
-    let shown = 0;
-    cards.forEach((c) => { const on = f === 'all' || c.dataset.category === f; c.hidden = !on; if (on) shown++; });
-    $('.gallery__empty', gallery).hidden = shown > 0;
-    if (shown === 0) $('.gallery__empty b', gallery).textContent = `${f} — work coming soon`;
+    cards.forEach((c) => { c.hidden = !(f === 'all' || c.dataset.category === f); });
+    const shown = cards.filter((c) => !c.hidden);
+    shown.forEach((c) => { c.querySelector('[data-reveal-img]')?.classList.add('is-in'); c.querySelector('[data-reveal]')?.classList.add('is-in'); });
     const g = gsap();
-    if (g && !isReduced()) g.fromTo(cards.filter((c) => !c.hidden), { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', stagger: 0.04 });
-    cards.forEach((c) => { c.querySelector('[data-reveal-img]')?.classList.add('is-in'); c.querySelector('[data-reveal]')?.classList.add('is-in'); });
+    if (g && !isReduced()) g.fromTo(shown, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out', stagger: 0.04 });
+    announcer.textContent = `${shown.length} karya ditampilkan`;
     window.ScrollTrigger?.refresh();
   });
-  // fade images in when loaded
   document.addEventListener('load', (e) => { if (e.target.tagName === 'IMG') e.target.classList.add('is-loaded'); }, true);
   $$('.work-card img').forEach((img) => { if (img.complete) img.classList.add('is-loaded'); });
 
-  const workRoom = $('#room-work');
-  const preview = document.createElement('div'); preview.className = 'work-preview'; preview.innerHTML = '<img alt="">';
-  document.body.appendChild(preview);
-  workRoom.addEventListener('click', (e) => {
+  $('#room-work').addEventListener('click', (e) => {
     const row = e.target.closest('[data-open-work]');
     if (row) { e.preventDefault(); openWork(row.dataset.openWork, row); }
   });
-  workRoom.addEventListener('pointermove', (e) => {
-    const row = e.target.closest('[data-preview]');
-    const src = row?.dataset.preview;
-    if (!src || isReduced()) { preview.classList.remove('is-visible'); return; }
-    const img = preview.firstChild; if (!img.src.endsWith(src)) img.src = src;
-    preview.style.left = `${e.clientX + 170}px`; preview.style.top = `${e.clientY}px`;
-    preview.classList.add('is-visible');
-  });
-  workRoom.addEventListener('pointerleave', () => preview.classList.remove('is-visible'));
 
   /* ---------------------------------------------------------- menu */
   function openMenu() {
     menu.hidden = false; menuBtn.setAttribute('aria-expanded', 'true');
-    menuBtn.querySelector('.menu-btn__label').textContent = 'Close';
+    menuBtn.querySelector('.menu-btn__label').textContent = 'Tutup';
     body.classList.add('menu-open');
     const g = gsap();
     if (g && !isReduced()) {
-      g.fromTo(menu.querySelector('.menu__bg'), { opacity: 0 }, { opacity: 1, duration: 0.5 });
-      g.fromTo($$('.menu__list > li', menu), { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'expo.out', stagger: 0.06, delay: 0.1 });
+      g.fromTo(menu.querySelector('.menu__bg'), { opacity: 0 }, { opacity: 1, duration: 0.4 });
+      g.fromTo($$('.menu__list > li', menu), { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'expo.out', stagger: 0.05, delay: 0.05 });
     }
     menu.querySelector('a')?.focus({ preventScroll: true });
   }
@@ -259,73 +243,51 @@ export function initNavigation({ scene, setMode }) {
     if (returnFocus) menuBtn.focus({ preventScroll: true });
   }
   menuBtn.addEventListener('click', () => (menu.hidden ? openMenu() : closeMenu()));
-  menu.addEventListener('click', (e) => { if (e.target.closest('a')) closeMenu(false); });
-  $('#menu-contact').innerHTML = `<a href="mailto:${profile.email}">${profile.email}</a>`;
+  menu.addEventListener('click', (e) => {
+    const a = e.target.closest('a');
+    if (!a) return;
+    closeMenu(false);
+    if (a.getAttribute('href') === location.hash) go(); // klik halaman yang sama tetap menutup menu
+  });
+  $('#menu-contact').innerHTML = `<a href="mailto:${profile.email}">${profile.email}</a> · <a href="https://wa.me/${profile.whatsapp}" target="_blank" rel="noopener">WhatsApp ${profile.whatsappDisplay}</a>`;
 
-  /* ---------------------------------------------------------- hub HUD */
-  const panel = { idx: $('#hub-index'), name: $('#hub-name'), desc: $('#hub-desc'), enter: $('#hub-enter') };
-  function setPanel(id) {
+  /* ---------------------------------------------------------- beranda: dock + label portal */
+  function highlight(id) {
+    $$('.dock-card').forEach((c) => c.classList.toggle('is-active', c.dataset.dock === id));
     $$('.portal-label').forEach((l) => l.classList.toggle('is-active', l.dataset.portal === id));
-    $$('[data-map]').forEach((b) => b.setAttribute('aria-current', String(b.dataset.map === id)));
-    if (!id) {
-      panel.idx.textContent = '00 / 05'; panel.name.textContent = 'Main Universe';
-      panel.desc.textContent = 'Five sectors, one universe. Drag to look around, scroll to travel between sectors, click a portal to enter.';
-      panel.enter.textContent = 'View all work'; panel.enter.href = '#/work';
-      return;
-    }
-    const s = SECTORS[id];
-    panel.idx.textContent = `${s.num} / 05`; panel.name.textContent = s.label;
-    panel.desc.textContent = s.desc; panel.enter.textContent = `Enter ${s.name}`; panel.enter.href = `#/${id}`;
-    const g = gsap();
-    if (g && !isReduced()) g.fromTo([panel.name, panel.desc], { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out', stagger: 0.05, overwrite: true });
+    scene?.hover(id);
   }
-  function focusSector(i) {
-    focusIndex = i;
-    const id = i >= 0 ? PORTAL_ORDER[i] : null;
-    scene?.focus(id); setPanel(id);
-  }
-
-  $('#portal-labels').addEventListener('pointerenter', (e) => {
-    const l = e.target.closest?.('[data-portal]'); if (l) { scene?.hover(l.dataset.portal); setPanel(l.dataset.portal); }
-  }, true);
-  $('#portal-labels').addEventListener('pointerleave', (e) => {
-    if (e.target.closest?.('[data-portal]')) { scene?.hover(null); setPanel(focusIndex >= 0 ? PORTAL_ORDER[focusIndex] : null); }
-  }, true);
-  $('#portal-labels').addEventListener('focusin', (e) => { const l = e.target.closest('[data-portal]'); if (l) focusSector(PORTAL_ORDER.indexOf(l.dataset.portal)); });
-  $('#hub-map').addEventListener('click', (e) => { const b = e.target.closest('[data-map]'); if (b) focusSector(PORTAL_ORDER.indexOf(b.dataset.map)); });
+  const dockEl = $('#dock');
+  dockEl.addEventListener('pointerover', (e) => { const c = e.target.closest('[data-dock]'); if (c) highlight(c.dataset.dock); });
+  dockEl.addEventListener('pointerleave', () => highlight(null));
+  dockEl.addEventListener('focusin', (e) => { const c = e.target.closest('[data-dock]'); if (c) highlight(c.dataset.dock); });
+  dockEl.addEventListener('focusout', () => highlight(null));
+  $('#portal-labels').addEventListener('pointerover', (e) => { const l = e.target.closest('[data-portal]'); if (l) highlight(l.dataset.portal); });
+  $('#portal-labels').addEventListener('pointerout', (e) => { if (e.target.closest('[data-portal]')) highlight(null); });
 
   if (scene) {
     scene.on('hover', (id) => {
       if (body.dataset.mode !== 'hub') return;
-      setPanel(id || (focusIndex >= 0 ? PORTAL_ORDER[focusIndex] : null));
-      cursorLabel(id ? 'Enter' : null);
+      $$('.dock-card').forEach((c) => c.classList.toggle('is-active', c.dataset.dock === id));
+      $$('.portal-label').forEach((l) => l.classList.toggle('is-active', l.dataset.portal === id));
+      cursorLabel(id ? 'Masuk' : null);
     });
     scene.on('select', (id) => { location.hash = `#/${id}`; });
   }
-
-  let wheelLock = 0;
-  window.addEventListener('wheel', (e) => {
-    if (body.dataset.mode !== 'hub' || !menu.hidden || Math.abs(e.deltaY) < 8) return;
-    const now = performance.now(); if (now < wheelLock) return;
-    wheelLock = now + (isReduced() ? 350 : 950);
-    const dir = e.deltaY > 0 ? 1 : -1;
-    let n = focusIndex + dir;
-    if (n >= PORTAL_ORDER.length) n = -1; else if (n < -1) n = PORTAL_ORDER.length - 1;
-    focusSector(n);
-  }, { passive: true });
 
   /* ---------------------------------------------------------- keyboard */
   document.addEventListener('keydown', (e) => {
     if (e.defaultPrevented) return;
     if (e.key === 'Escape') {
       if (!menu.hidden) { closeMenu(); return; }
-      if (!detail.open && !lightbox.open && current) { location.hash = '#/'; }
+      if (!detail.open && !lightbox.open && current) location.hash = '#/';
       return;
     }
     if (body.dataset.mode !== 'hub' || !menu.hidden) return;
-    if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); const n = (focusIndex + 1) % PORTAL_ORDER.length; $(`.portal-label[data-portal="${PORTAL_ORDER[n]}"]`).focus(); }
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); const n = (focusIndex - 1 + PORTAL_ORDER.length) % PORTAL_ORDER.length; $(`.portal-label[data-portal="${PORTAL_ORDER[n]}"]`).focus(); }
+    const cards = $$('.dock-card');
+    const i = cards.indexOf(document.activeElement);
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); cards[(i + 1) % cards.length].focus(); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); cards[(i - 1 + cards.length) % cards.length].focus(); }
   });
 
   /* ---------------------------------------------------------- router */
@@ -333,7 +295,7 @@ export function initNavigation({ scene, setMode }) {
     closeMenu(false);
     if (lightbox.open) lightbox.close();
     if (!route.room) {
-      setCrumbs(route);
+      setPage(route);
       await backToHub();
       return;
     }
@@ -341,7 +303,7 @@ export function initNavigation({ scene, setMode }) {
     if (route.project) openDetail(route.room, route.project);
     else {
       closeDetail();
-      setCrumbs(route);
+      setPage(route);
       if (route.section) {
         const target = rooms[route.room].querySelector(`#${CSS.escape(route.section)}`);
         if (target) {
@@ -350,8 +312,6 @@ export function initNavigation({ scene, setMode }) {
             target.querySelector('[tabindex="-1"]')?.focus({ preventScroll: true });
           }, isReduced() ? 0 : 250);
         }
-      } else if (current === route.room) {
-        rooms[route.room].querySelector(`#room-${route.room}-title`)?.focus({ preventScroll: true });
       }
     }
   }
@@ -363,9 +323,5 @@ export function initNavigation({ scene, setMode }) {
 
   window.addEventListener('hashchange', go);
 
-  return {
-    start: go,
-    setPanel,
-    get current() { return current; },
-  };
+  return { start: go, highlight, get current() { return current; } };
 }

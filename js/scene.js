@@ -41,25 +41,27 @@ const LAYOUTS = {
   wide: {
     camera: { pos: [0, 1.1, 18.5], target: [0, 0.2, 0], fov: 45 },
     welcome: { pos: [1.5, 0.4, 25], target: [-4.4, 0.2, 0], fov: 42 },
-    core: [0, 0.2, -3.2],
+    core: [2.4, 1.2, -4.5],
+    scale: 1,
     portals: {
-      design: [-7.4, 1.9, -0.6],
-      uiux: [-3.6, -3.0, 2.6],
-      dev: [3.9, 3.3, -1.8],
-      about: [7.6, -1.1, 0.8],
-      contact: [1.6, -4.1, 4.2],
+      design: [-2.9, 3.5, 0],
+      uiux: [-1.2, -0.4, 2.4],
+      dev: [6.6, 3.2, -1.5],
+      about: [7.4, -0.5, 1.2],
+      contact: [-7.2, -0.6, 0.6],
     },
   },
   tall: {
-    camera: { pos: [0, 0, 23], target: [0, 0, 0], fov: 50 },
+    camera: { pos: [0, 0.4, 23], target: [0, 0.4, 0], fov: 50 },
     welcome: { pos: [0, -3.6, 26], target: [0, -5.4, 0], fov: 50 },
-    core: [0, 0.4, -7],
+    core: [0, 1.6, -8],
+    scale: 0.72,
     portals: {
-      design: [-1.7, 6.3, 0],
-      uiux: [1.8, 3.2, 1.4],
-      dev: [-1.8, 0.1, 0.4],
-      about: [1.8, -3.0, 1.4],
-      contact: [-1.2, -6.2, 0.6],
+      design: [-2.6, 3.4, 0],
+      uiux: [0, 4.6, -1.5],
+      dev: [2.6, 3.4, 0],
+      about: [-1.45, -0.2, 0.6],
+      contact: [1.45, -0.2, 0.6],
     },
   },
 };
@@ -327,7 +329,7 @@ export function createUniverse(canvas, opts) {
   scene.fog = new THREE.FogExp2(C.deep, 0.022);
   const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 400);
   const ctx = { time: { value: 0 } };
-  onProgress(0.35, 'Building the universe');
+  onProgress(0.35, 'Membangun semesta 3D');
 
   /* ---------- lights */
   scene.add(new THREE.AmbientLight(C.ice, 0.25));
@@ -686,7 +688,7 @@ export function createUniverse(canvas, opts) {
       const isRoom = state.mode === 'room' && state.room === id;
       const roomSpin = isRoom ? state.roomScrollSmooth * Math.PI * 0.8 : 0;
       p.float.rotation.y = roomSpin;
-      const sc = p.appear * (1 + p.hover * 0.12 + (isRoom ? 0.25 : 0));
+      const sc = p.appear * (layout.scale || 1) * (1 + p.hover * 0.14 + (isRoom ? 0.25 : 0));
       p.root.scale.setScalar(Math.max(0.0001, sc));
       p.glow.material.opacity = 0.16 + p.hover * 0.22;
       // face the camera loosely (the world rotates under drag)
@@ -714,10 +716,10 @@ export function createUniverse(canvas, opts) {
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
 
   /* ---------- warm up shaders so the first frame doesn't hitch */
-  onProgress(0.7, 'Compiling shaders');
+  onProgress(0.7, 'Menyiapkan efek visual');
   const ready = (renderer.compileAsync ? renderer.compileAsync(scene, camera) : Promise.resolve(renderer.compile(scene, camera)))
     .catch(() => {})
-    .then(() => { onProgress(0.95, 'Rendering first frame'); start(); });
+    .then(() => { onProgress(0.95, 'Hampir selesai'); start(); });
 
   /* ---------- appear animation helpers */
   function revealPortals(stagger = 0.14, delay = 0) {
