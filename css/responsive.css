@@ -1,0 +1,79 @@
+/* =========================================================================
+   responsive.css — laptop, tablet and phone adjustments
+   ========================================================================= */
+@media (max-width: 1180px) {
+  .topnav { display: none; }
+  .crumbs { flex: 1; }
+  .approach { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 960px) {
+  :root { --topbar-h: 68px; }
+  .brand__text small { display: none; }
+  .room__hero-text { max-width: 100%; }
+  .room__hero { justify-content: flex-end; }
+  .section__head { grid-template-columns: 1fr; align-items: start; }
+  .case, .dev-item, .about-grid { grid-template-columns: 1fr; }
+  .case:nth-child(even) .case__visual, .dev-item:nth-child(even) .dev-item__visual { order: 0; }
+  .case__visual { min-height: 0; }
+  .profile-card { position: relative; top: 0; max-width: 420px; }
+  .gallery { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .work-card, .work-card--half { grid-column: span 3; }
+  .work-card--wide { grid-column: span 6; }
+  .work-card--offset { margin-top: 0; }
+  .skill-cards { grid-template-columns: 1fr; }
+  .tl-item { grid-template-columns: 1fr; gap: .4rem; }
+  .cert-list li { grid-template-columns: 6rem 1fr; }
+  .cert-list span:last-child { grid-column: 2; }
+  .cs-section { grid-template-columns: 1fr; }
+  .work-row { grid-template-columns: 2.5rem minmax(0, 1fr) auto; }
+  .work-row__area, .work-row__cat { display: none; }
+  .hub__map { display: none; }
+  .scroll-cue { display: none; }
+  .welcome__grid { grid-template-columns: 1fr; grid-template-areas: "meta" "name" "copy" "actions" "hint"; gap: 1.2rem; }
+  .welcome__actions { justify-content: flex-start; }
+  .welcome__name .line--indent { padding-left: 8vw; }
+}
+
+@media (max-width: 640px) {
+  .crumbs { display: none; }
+  .topbar { justify-content: space-between; }
+  .welcome { align-items: flex-end; }
+  .welcome__meta { gap: 1rem; font-size: .66rem; }
+  .welcome__actions .btn { flex: 1 1 auto; }
+  .gallery { grid-template-columns: 1fr; }
+  .work-card, .work-card--half, .work-card--wide { grid-column: auto; }
+  .approach { grid-template-columns: 1fr; }
+  .phone-stack { height: 420px; }
+  .phone { width: 160px; }
+  .phone:nth-child(2) { transform: translate(-102%, -44%) rotate(-7deg) scale(.82); }
+  .phone:nth-child(3) { transform: translate(2%, -44%) rotate(7deg) scale(.82); }
+  .panel__float { width: 30%; right: -2%; }
+  .hub__panel { display: none; }
+  .hub__desc { display: none; }
+  .hub__title { font-size: 1.8rem; margin: .3rem 0 .5rem; }
+  .hub__hint { top: auto; bottom: 1.3rem; left: var(--gutter); transform: none; font-size: .62rem; }
+  .portal-label { padding: .35rem .7rem .35rem .4rem; font-size: .8rem; }
+  .portal-label__sub { display: none; }
+  .utils { bottom: .9rem; }
+  .util-btn__label { display: none; }
+  .util-btn { width: 34px; padding: 0; justify-content: center; }
+  .lightbox__figure { padding: 4.5rem 1rem 5rem; }
+  .lightbox__nav { top: auto; bottom: 1rem; transform: none; }
+  .contact-actions .btn { flex: 1 1 100%; }
+  .cs-screens { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .signal { right: 4%; top: 14%; }
+  .menu__group { display: block; }
+  .menu__sub { padding-left: 3.5rem; gap: .5rem 1.2rem; }
+}
+
+/* touch devices: hints and no hover-only affordances */
+@media (hover: none), (pointer: coarse) {
+  .hint-desktop { display: none; }
+  .hint-touch { display: inline; }
+  .work-preview { display: none; }
+}
+
+@media (min-width: 1800px) {
+  :root { --gutter: 6rem; }
+}
