@@ -331,7 +331,7 @@ export const uiuxProjects = [
     title: 'NgajiYuk',
     kicker: 'Aplikasi belajar Islam untuk pemula',
     status: 'prototype',
-    statusNote: 'Prototipe web yang sudah berjalan (PHP & MySQL), dijalankan secara lokal.',
+    statusNote: 'Prototipe web yang sudah berjalan (PHP & MySQL) dan bisa dicoba online.',
     platform: 'Aplikasi web (tampilan ponsel)',
     summary: 'Aplikasi yang membantu pemula belajar Islam secara bertahap. Materi dibagi ke 10 level — mulai dari Syahadat, Wudhu, dan Salat sampai Iman, Akhlak, Thaharah, Sirah, dan Adab — dan setiap materi diakhiri kuis berwaktu yang memberi XP. XP membuka level berikutnya, sehingga kemajuan belajar selalu terlihat.',
     goal: 'Memberi pemula jalur belajar yang sederhana, terstruktur, dan menyemangati, dengan kemajuan yang bisa dilihat.',
@@ -358,6 +358,7 @@ export const uiuxProjects = [
         items: [ui('jadwal-solat', 'Jadwal salat'), ui('doa-harian', 'Doa harian'), ui('surat-pendek', 'Surat pendek'), ui('catatan', 'Catatan kajian'), ui('setting', 'Pengaturan')] },
     ],
     related: 'ngajiyuk-web',
+    link: 'https://ngajiyuk.nfy.fyi/',
     prototype: '',
   },
 ];
@@ -412,7 +413,7 @@ export const devProjects = [
       { icon: 'clock', name: 'Jadwal salat', text: 'Diambil dari API publik secara langsung.' },
       { icon: 'settings', name: 'Tema', text: 'Pilihan tema gelap / terang.' },
     ],
-    link: '', repo: '',
+    link: 'https://ngajiyuk.nfy.fyi/', repo: '',
     related: 'ngajiyuk',
     gallery: [
       { title: 'Halaman utama', text: 'Beranda menampilkan level dan XP pengguna, lalu daftar modul materi yang disusun per level.',

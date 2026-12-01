@@ -169,6 +169,7 @@ function uiuxSec() {
           <ul class="mini-features" data-reveal>${p.features.map((f) => `<li>${icon(f.icon)}${esc(f.name)}</li>`).join('')}</ul>
           <div class="case__actions" data-reveal>
             <a class="btn btn--primary" href="proyek.html?id=${p.id}">Lihat detail & semua layar ${icon('arrow-right')}</a>
+            ${p.link ? `<a class="btn btn--ghost" href="${esc(p.link)}" target="_blank" rel="noopener">Coba aplikasi ${icon('external-link')}</a>` : ''}
           </div>
         </div>
       </article>`;
