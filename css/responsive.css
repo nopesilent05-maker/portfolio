@@ -16,10 +16,11 @@
   .cs-section { grid-template-columns: 1fr; }
   .skill-cards { grid-template-columns: 1fr; }
   .portal-labels { display: none; }
-  /* Ponsel/tablet: teks di atas, semesta 3D di bawah */
-  .hero { align-items: flex-start; }
-  .hero__inner { padding-bottom: 46vh; }
+  /* Ponsel/tablet: teks di atas, semesta 3D di kotak sendiri di bawahnya */
+  .hero { flex-direction: column; align-items: stretch; padding-bottom: 3.5rem; }
+  .hero__inner { padding-bottom: .5rem; }
   .hero__inner > * { max-width: 100%; }
+  .universe { position: relative; inset: auto; order: 2; height: clamp(300px, 46vh, 460px); margin-top: -.5rem; }
 }
 
 @media (max-width: 640px) {
@@ -30,7 +31,6 @@
   .hero__stats { gap: 1.4rem; }
   .hero__stats b { font-size: 1.6rem; }
   .hero__stats span { font-size: .78rem; }
-  .hero__inner { padding-bottom: 42vh; }
   .interest-list, .approach { grid-template-columns: 1fr; }
   .facts > div { grid-template-columns: 1fr; gap: .15rem; }
   .tools-grid { grid-template-columns: 1fr 1fr; }

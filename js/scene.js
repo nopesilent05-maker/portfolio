@@ -54,8 +54,8 @@ const LAYOUTS = {
   },
   // Ponsel: teks di atas, semesta di bagian bawah layar.
   tall: {
-    camera: { pos: [0, 0.4, 23], target: [0, 0.4, 0], fov: 50 },
-    welcome: { pos: [0, -2, 62], target: [0, -4.6, 0], fov: 55 },
+    camera: { pos: [0, -4.9, 10.5], target: [0, -4.9, 0], fov: 50 },
+    welcome: { pos: [0, -3, 48], target: [0, -4.9, 0], fov: 55 },
     core: [0, -5.4, -8],
     scale: 0.7,
     portals: {
@@ -479,7 +479,7 @@ export function createUniverse(canvas, opts) {
   /* ---------- layout */
   let layoutKey = null; let layout = LAYOUTS.wide;
   function applyLayout(animate) {
-    const key = (canvas.clientWidth || window.innerWidth) / (canvas.clientHeight || window.innerHeight) < 0.85 ? 'tall' : 'wide';
+    const key = window.innerWidth <= 900 ? 'tall' : 'wide';
     if (key === layoutKey) return false;
     layoutKey = key; layout = LAYOUTS[key];
     coreGroup.position.fromArray(layout.core);
