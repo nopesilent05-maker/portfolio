@@ -1,159 +1,129 @@
 /* =========================================================================
-   navigation.js — navigasi hybrid
-   Router hash (#/, #/design, #/uiux/classhub, #/about/skills …) yang
-   menggerakkan semesta 3D (kamera, portal) sekaligus lapisan HTML
-   (halaman, detail proyek, penampil gambar, menu, nama halaman).
+   navigation.js — landing page satu halaman
+   Menu atas + menu ponsel, penanda bagian aktif, galeri masonry dengan
+   filter, penampil gambar, dan detail proyek (dialog).
    ========================================================================= */
-import { SECTORS, PORTAL_ORDER, renderCaseStudy, findWork, getProject, profile } from './render.js';
-import { activateRoom, deactivateRoom, scrollRoomTo, warpIn, warpOut, fadeCover, isReduced, cursorLabel } from './animations.js';
+import { PORTALS, renderCaseStudy, findWork, getProject, profile } from './render.js';
+import { isReduced, scrollToEl, pauseScroll } from './animations.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const gsap = () => window.gsap;
-const BASE_TITLE = 'Ikrom Muzadi — Desainer Kreatif & Developer';
-const SECTION_NAMES = { profil: 'Profil', skills: 'Keahlian', experience: 'Pengalaman' };
 
-export function parseRoute(hash = location.hash) {
-  const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
-  const room = parts[0] && SECTORS[parts[0]] ? parts[0] : null;
-  const sub = parts[1] || null;
-  if (!room) return { room: null };
-  if (room === 'about' && sub) return { room, section: sub };
-  if ((room === 'uiux' || room === 'dev') && sub) return { room, project: sub };
-  return { room };
-}
-
-export function initNavigation({ scene, setMode }) {
+export function initNavigation({ scene }) {
   const body = document.body;
-  const rooms = Object.fromEntries($$('.room').map((r) => [r.dataset.room, r]));
+  const topbar = $('#topbar');
+  const menu = $('#menu'); const menuBtn = $('#menu-btn');
   const detail = $('#detail'); const detailScroll = $('#detail-scroll');
   const lightbox = $('#lightbox');
-  const menu = $('#menu'); const menuBtn = $('#menu-btn');
   const announcer = $('#announcer');
-  const pageName = $('#page-name');
-  let current = null;            // halaman yang sedang terbuka
-  let currentProject = null;
-  let queue = Promise.resolve();
 
-  /* ---------------------------------------------------------- nama halaman */
-  function setPage(route, projectTitle) {
-    const parts = [];
-    if (route.room) parts.push(SECTORS[route.room].label);
-    if (projectTitle) parts.push(projectTitle);
-    else if (route.section && SECTION_NAMES[route.section]) parts.push(SECTION_NAMES[route.section]);
-    pageName.textContent = parts.join(' · ');
-    const navKey = route.section === 'skills' || route.section === 'experience' ? route.section
-      : ['design', 'uiux', 'dev', 'work'].includes(route.room) ? 'work' : route.room;
-    $$('.topnav a').forEach((a) => a.setAttribute('aria-current', String(a.dataset.nav === navKey)));
-    document.title = route.room ? `${projectTitle || SECTORS[route.room].label} — Ikrom Muzadi` : BASE_TITLE;
-  }
-
-  /* ---------------------------------------------------------- halaman */
-  function showRoom(id) {
-    const el = rooms[id];
-    Object.values(rooms).forEach((r) => { if (r !== el) r.classList.remove('is-open'); });
-    el.classList.add('is-open');
-    el.querySelector('[data-scroll]').scrollTop = 0;
-    current = id; setMode('room');
-    activateRoom(el, {
-      onScroll: (y, h) => {
-        scene?.setRoomScroll(Math.min(y / h, 1.6), y > h + 360);
-        el.classList.toggle('is-scrolled', y > 40);
-      },
-    });
-    el.querySelector(`#room-${id}-title`)?.focus({ preventScroll: true });
-    announcer.textContent = `Membuka halaman ${SECTORS[id].label}`;
-  }
-
-  function hideRoom() {
-    if (!current) return;
-    deactivateRoom();
-    const el = rooms[current];
-    const g = gsap();
-    if (g && !isReduced()) {
-      g.to(el, { opacity: 0, duration: 0.4, ease: 'power2.in', onComplete: () => { el.classList.remove('is-open'); g.set(el, { opacity: 1 }); } });
-    } else el.classList.remove('is-open');
-    current = null;
-  }
-
-  async function travelTo(id) {
-    const from = current;
-    if (!from && scene && !isReduced() && PORTAL_ORDER.includes(id)) {
-      // dari beranda: kamera terbang masuk ke objek, lalu layar berganti
-      const pos = scene.screenPosition(id);
-      const flight = scene.enter(id);
-      await new Promise((r) => setTimeout(r, 500));
-      await warpIn({ ...pos, label: SECTORS[id].label });
-      await flight;
-      showRoom(id);
-      await warpOut();
-    } else {
-      await fadeCover(true);
-      if (from) { deactivateRoom(); rooms[from].classList.remove('is-open'); current = null; }
-      if (scene) { if (scene.mode === 'welcome' || scene.mode === 'intro') scene.skipIntro(); scene.park(id); }
-      showRoom(id);
-      await fadeCover(false);
-    }
-  }
-
-  async function backToHub() {
-    closeDetail(true);
-    if (scene && (scene.mode === 'welcome' || scene.mode === 'intro')) scene.skipIntro();
-    if (!current) { setMode('hub'); return; }
-    const was = current;
-    hideRoom();
-    setMode('hub');
-    if (scene) await scene.exitToHub();
-    $(`.dock-card[data-dock="${was}"]`)?.focus({ preventScroll: true });
-    announcer.textContent = 'Kembali ke Beranda';
-  }
-
-  /* ---------------------------------------------------------- detail proyek */
-  function openDetail(area, id) {
-    const res = renderCaseStudy(area, id);
-    if (!res) { location.replace(`#/${area}`); return; }
-    currentProject = { area, id };
-    detailScroll.innerHTML = res.html;
-    $('#detail-crumb').textContent = res.crumb;
-    detailScroll.scrollTop = 0;
-    if (!detail.open) {
-      detail.showModal();
-      const g = gsap();
-      if (g && !isReduced()) g.fromTo(detail, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: 'expo.inOut' });
-    }
-    animateDetail();
-    $('#detail-title', detail)?.focus({ preventScroll: true });
-    setPage({ room: area }, res.project.title.split(' — ')[0]);
-  }
-
-  function animateDetail() {
-    const g = gsap(); if (!g || isReduced()) return;
-    g.fromTo($$('.cs-hero__title .w > span', detail), { yPercent: 115 }, { yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: 0.06, delay: 0.3 });
-    g.fromTo($$('[data-cs]', detail), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', stagger: 0.07, delay: 0.45 });
-    const io = new IntersectionObserver((es) => es.forEach((e) => {
-      if (e.isIntersecting) { g.fromTo(e.target, { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }); io.unobserve(e.target); }
-    }), { root: detailScroll, threshold: 0.05 });
-    $$('.cs-section', detail).forEach((s) => { s.style.opacity = 0; io.observe(s); });
-  }
-
-  function closeDetail(instant) {
-    if (!detail.open) return;
-    currentProject = null;
-    const g = gsap();
-    if (g && !isReduced() && !instant) {
-      g.to(detail, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.6, ease: 'expo.inOut', onComplete: () => { detail.close(); g.set(detail, { clipPath: 'none' }); } });
-    } else detail.close();
-  }
-
-  detail.addEventListener('cancel', (e) => { e.preventDefault(); location.hash = `#/${currentProject?.area || current || ''}`; });
-  detail.addEventListener('click', (e) => {
-    if (e.target.closest('[data-close-detail]')) { location.hash = `#/${currentProject?.area || current || ''}`; return; }
-    const shot = e.target.closest('[data-shot]');
-    if (shot && currentProject) {
-      const p = getProject(currentProject.area, currentProject.id);
-      openLightbox(p.screens.map((s) => ({ src: s.src, alt: s.alt })), Number(shot.dataset.shot), p.title, shot);
-    }
+  /* ---------------------------------------------------------- tautan # → gulir halus */
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = a.getAttribute('href').slice(1);
+    const el = id ? document.getElementById(id) : null;
+    if (!el) return;
+    e.preventDefault();
+    closeMenu(false);
+    if (detail.open) closeDetail();
+    scrollToEl(el);
+    history.replaceState(null, '', id === 'beranda' ? location.pathname : `#${id}`);
   });
+
+  /* ---------------------------------------------------------- bar atas + bagian aktif */
+  const onScroll = () => {
+    const y = window.scrollY; const h = window.innerHeight;
+    topbar.classList.toggle('is-solid', y > 30);
+    scene?.setRoomScroll(Math.min(y / h, 1.2), y > h * 1.05);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const navLinks = () => $$('[data-nav]');
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      navLinks().forEach((l) => l.setAttribute('aria-current', String(l.dataset.nav === e.target.id)));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  $$('main > section[id]').forEach((s) => spy.observe(s));
+
+  /* ---------------------------------------------------------- menu ponsel */
+  function openMenu() {
+    menu.hidden = false; menuBtn.setAttribute('aria-expanded', 'true');
+    menuBtn.querySelector('.menu-btn__label').textContent = 'Tutup';
+    body.classList.add('menu-open'); pauseScroll(true);
+    const g = gsap();
+    if (g && !isReduced()) g.fromTo($$('.menu__list > li', menu), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out', stagger: 0.04 });
+    menu.querySelector('a')?.focus({ preventScroll: true });
+  }
+  function closeMenu(returnFocus = true) {
+    if (menu.hidden) return;
+    menu.hidden = true; menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.querySelector('.menu-btn__label').textContent = 'Menu';
+    body.classList.remove('menu-open'); pauseScroll(false);
+    if (returnFocus) menuBtn.focus({ preventScroll: true });
+  }
+  menuBtn.addEventListener('click', () => (menu.hidden ? openMenu() : closeMenu()));
+  $('#menu-contact').innerHTML = `<a href="mailto:${profile.email}">${profile.email}</a><br><a href="https://wa.me/${profile.whatsapp}" target="_blank" rel="noopener">WhatsApp ${profile.whatsappDisplay}</a>`;
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) closeMenu(); });
+
+  /* ---------------------------------------------------------- objek 3D di hero */
+  if (scene) {
+    scene.on('select', (id) => scrollToEl(document.getElementById(PORTALS[id].target)));
+    scene.on('hover', (id) => {
+      $$('.portal-label').forEach((l) => l.classList.toggle('is-active', l.dataset.portal === id));
+      $('#universe').style.cursor = id ? 'pointer' : '';
+    });
+  }
+  $('#portal-labels')?.addEventListener('pointerover', (e) => { const l = e.target.closest('[data-portal]'); if (l) scene?.hover(l.dataset.portal); });
+  $('#portal-labels')?.addEventListener('pointerout', (e) => { if (e.target.closest('[data-portal]')) scene?.hover(null); });
+
+  /* ---------------------------------------------------------- galeri masonry */
+  const gallery = $('#gallery');
+  const cards = $$('.work-card', gallery);
+  let filter = 'all';
+  function colCount() {
+    const w = gallery.clientWidth;
+    return w >= 1100 ? 4 : w >= 720 ? 3 : 2;
+  }
+  // Kartu ditaruh berurutan ke kolom yang paling pendek → rapat, tanpa celah.
+  function layoutMasonry() {
+    const n = colCount();
+    const cols = Array.from({ length: n }, () => { const c = document.createElement('div'); c.className = 'masonry__col'; return c; });
+    const heights = new Array(n).fill(0);
+    cards.forEach((c) => {
+      const on = filter === 'all' || c.dataset.category === filter;
+      c.hidden = !on;
+      if (!on) return;
+      const k = heights.indexOf(Math.min(...heights));
+      cols[k].appendChild(c);
+      heights[k] += 1 / Number(c.dataset.ratio) + 0.16; // tinggi gambar + keterangan
+    });
+    gallery.replaceChildren(...cols);
+    gallery.dataset.cols = n;
+  }
+  layoutMasonry();
+  let lastCols = colCount();
+  new ResizeObserver(() => { const n = colCount(); if (n !== lastCols) { lastCols = n; layoutMasonry(); } }).observe(gallery);
+
+  $('#karya').addEventListener('click', (e) => {
+    const card = e.target.closest('[data-work]');
+    if (card) { openWork(card.dataset.work, card); return; }
+    const chip = e.target.closest('[data-filter]');
+    if (!chip) return;
+    filter = chip.dataset.filter;
+    $$('[data-filter]').forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+    layoutMasonry();
+    const shown = cards.filter((c) => !c.hidden);
+    const g = gsap();
+    if (g && !isReduced()) g.fromTo(shown, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out', stagger: 0.03 });
+    announcer.textContent = `${shown.length} karya ditampilkan`;
+  });
+  document.addEventListener('load', (e) => { if (e.target.tagName === 'IMG') e.target.classList.add('is-loaded'); }, true);
+  $$('img').forEach((img) => { if (img.complete) img.classList.add('is-loaded'); });
 
   /* ---------------------------------------------------------- penampil gambar */
   const lb = { items: [], i: 0, title: '', trigger: null };
@@ -174,12 +144,12 @@ export function initNavigation({ scene, setMode }) {
   function openLightbox(items, i, title, trigger) {
     Object.assign(lb, { items, title, trigger });
     lbShow(i);
-    lightbox.showModal();
+    lightbox.showModal(); pauseScroll(true);
     const g = gsap();
-    if (g && !isReduced()) g.fromTo(lightbox, { opacity: 0 }, { opacity: 1, duration: 0.35 });
+    if (g && !isReduced()) g.fromTo(lightbox, { opacity: 0 }, { opacity: 1, duration: 0.3 });
     $('#lb-close').focus({ preventScroll: true });
   }
-  lightbox.addEventListener('close', () => lb.trigger?.focus({ preventScroll: true }));
+  lightbox.addEventListener('close', () => { if (!detail.open) pauseScroll(false); lb.trigger?.focus({ preventScroll: true }); });
   $('#lb-close').addEventListener('click', () => lightbox.close());
   $('#lb-prev').addEventListener('click', () => lbShow(lb.i - 1));
   $('#lb-next').addEventListener('click', () => lbShow(lb.i + 1));
@@ -197,131 +167,49 @@ export function initNavigation({ scene, setMode }) {
     openLightbox(w.images.map((im) => ({ src: im.lg, alt: im.alt })), 0, w.title, trigger);
   }
 
-  /* ---------------------------------------------------------- galeri + semua karya */
-  const gallery = $('#gallery');
-  $('#room-design').addEventListener('click', (e) => {
-    const card = e.target.closest('[data-work]');
-    if (card) { openWork(card.dataset.work, card); return; }
-    const chip = e.target.closest('[data-filter]');
-    if (!chip) return;
-    const f = chip.dataset.filter;
-    $$('[data-filter]').forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
-    const cards = $$('.work-card', gallery);
-    cards.forEach((c) => { c.hidden = !(f === 'all' || c.dataset.category === f); });
-    const shown = cards.filter((c) => !c.hidden);
-    shown.forEach((c) => { c.querySelector('[data-reveal-img]')?.classList.add('is-in'); c.querySelector('[data-reveal]')?.classList.add('is-in'); });
-    const g = gsap();
-    if (g && !isReduced()) g.fromTo(shown, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out', stagger: 0.04 });
-    announcer.textContent = `${shown.length} karya ditampilkan`;
-    window.ScrollTrigger?.refresh();
-  });
-  document.addEventListener('load', (e) => { if (e.target.tagName === 'IMG') e.target.classList.add('is-loaded'); }, true);
-  $$('.work-card img').forEach((img) => { if (img.complete) img.classList.add('is-loaded'); });
-
-  $('#room-work').addEventListener('click', (e) => {
-    const row = e.target.closest('[data-open-work]');
-    if (row) { e.preventDefault(); openWork(row.dataset.openWork, row); }
-  });
-
-  /* ---------------------------------------------------------- menu */
-  function openMenu() {
-    menu.hidden = false; menuBtn.setAttribute('aria-expanded', 'true');
-    menuBtn.querySelector('.menu-btn__label').textContent = 'Tutup';
-    body.classList.add('menu-open');
-    const g = gsap();
-    if (g && !isReduced()) {
-      g.fromTo(menu.querySelector('.menu__bg'), { opacity: 0 }, { opacity: 1, duration: 0.4 });
-      g.fromTo($$('.menu__list > li', menu), { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'expo.out', stagger: 0.05, delay: 0.05 });
+  /* ---------------------------------------------------------- detail proyek */
+  let current = null; let detailTrigger = null;
+  function openDetail(area, id, trigger) {
+    const res = renderCaseStudy(area, id);
+    if (!res) return;
+    current = { area, id };
+    if (trigger) detailTrigger = trigger;
+    detailScroll.innerHTML = res.html;
+    detailScroll.scrollTop = 0;
+    if (!detail.open) {
+      detail.showModal(); pauseScroll(true);
+      const g = gsap();
+      if (g && !isReduced()) g.fromTo(detail, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' });
     }
-    menu.querySelector('a')?.focus({ preventScroll: true });
+    $('#detail-title', detail)?.focus({ preventScroll: true });
+    document.title = `${res.project.title} — Ikrom Muzadi`;
   }
-  function closeMenu(returnFocus = true) {
-    if (menu.hidden) return;
-    menu.hidden = true; menuBtn.setAttribute('aria-expanded', 'false');
-    menuBtn.querySelector('.menu-btn__label').textContent = 'Menu';
-    body.classList.remove('menu-open');
-    if (returnFocus) menuBtn.focus({ preventScroll: true });
+  function closeDetail() {
+    if (!detail.open) return;
+    detail.close();
   }
-  menuBtn.addEventListener('click', () => (menu.hidden ? openMenu() : closeMenu()));
-  menu.addEventListener('click', (e) => {
-    const a = e.target.closest('a');
-    if (!a) return;
-    closeMenu(false);
-    if (a.getAttribute('href') === location.hash) go(); // klik halaman yang sama tetap menutup menu
+  detail.addEventListener('close', () => {
+    current = null; pauseScroll(false);
+    document.title = 'Ikrom Muzadi — Desainer Kreatif & Developer';
+    detailTrigger?.focus({ preventScroll: true });
   });
-  $('#menu-contact').innerHTML = `<a href="mailto:${profile.email}">${profile.email}</a> · <a href="https://wa.me/${profile.whatsapp}" target="_blank" rel="noopener">WhatsApp ${profile.whatsappDisplay}</a>`;
-
-  /* ---------------------------------------------------------- beranda: dock + label portal */
-  function highlight(id) {
-    $$('.dock-card').forEach((c) => c.classList.toggle('is-active', c.dataset.dock === id));
-    $$('.portal-label').forEach((l) => l.classList.toggle('is-active', l.dataset.portal === id));
-    scene?.hover(id);
-  }
-  const dockEl = $('#dock');
-  dockEl.addEventListener('pointerover', (e) => { const c = e.target.closest('[data-dock]'); if (c) highlight(c.dataset.dock); });
-  dockEl.addEventListener('pointerleave', () => highlight(null));
-  dockEl.addEventListener('focusin', (e) => { const c = e.target.closest('[data-dock]'); if (c) highlight(c.dataset.dock); });
-  dockEl.addEventListener('focusout', () => highlight(null));
-  $('#portal-labels').addEventListener('pointerover', (e) => { const l = e.target.closest('[data-portal]'); if (l) highlight(l.dataset.portal); });
-  $('#portal-labels').addEventListener('pointerout', (e) => { if (e.target.closest('[data-portal]')) highlight(null); });
-
-  if (scene) {
-    scene.on('hover', (id) => {
-      if (body.dataset.mode !== 'hub') return;
-      $$('.dock-card').forEach((c) => c.classList.toggle('is-active', c.dataset.dock === id));
-      $$('.portal-label').forEach((l) => l.classList.toggle('is-active', l.dataset.portal === id));
-      cursorLabel(id ? 'Masuk' : null);
-    });
-    scene.on('select', (id) => { location.hash = `#/${id}`; });
-  }
-
-  /* ---------------------------------------------------------- keyboard */
-  document.addEventListener('keydown', (e) => {
-    if (e.defaultPrevented) return;
-    if (e.key === 'Escape') {
-      if (!menu.hidden) { closeMenu(); return; }
-      if (!detail.open && !lightbox.open && current) location.hash = '#/';
-      return;
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-project]');
+    if (b) { const [area, id] = b.dataset.project.split(':'); openDetail(area, id, detail.open ? null : b); return; }
+    if (e.target.closest('[data-close-detail]')) { closeDetail(); return; }
+    const shot = e.target.closest('[data-shot]');
+    if (shot && current) {
+      const p = getProject(current.area, current.id);
+      openLightbox(p.screens.map((s) => ({ src: s.src, alt: s.alt })), Number(shot.dataset.shot), p.title, shot);
     }
-    if (body.dataset.mode !== 'hub' || !menu.hidden) return;
-    const cards = $$('.dock-card');
-    const i = cards.indexOf(document.activeElement);
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); cards[(i + 1) % cards.length].focus(); }
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); cards[(i - 1 + cards.length) % cards.length].focus(); }
   });
 
-  /* ---------------------------------------------------------- router */
-  async function apply(route) {
-    closeMenu(false);
-    if (lightbox.open) lightbox.close();
-    if (!route.room) {
-      setPage(route);
-      await backToHub();
-      return;
-    }
-    if (current !== route.room) await travelTo(route.room);
-    if (route.project) openDetail(route.room, route.project);
-    else {
-      closeDetail();
-      setPage(route);
-      if (route.section) {
-        const target = rooms[route.room].querySelector(`#${CSS.escape(route.section)}`);
-        if (target) {
-          setTimeout(() => {
-            scrollRoomTo(rooms[route.room], target);
-            target.querySelector('[tabindex="-1"]')?.focus({ preventScroll: true });
-          }, isReduced() ? 0 : 250);
-        }
-      }
-    }
+  /* tautan langsung lama (#/...) atau #bagian saat halaman dibuka */
+  const hash = location.hash.replace(/^#\/?/, '');
+  if (hash) {
+    const map = { about: 'tentang', design: 'karya', dev: 'web', contact: 'kontak', work: 'karya' };
+    const [first] = hash.split('/');
+    const el = document.getElementById(map[first] || first);
+    if (el) setTimeout(() => scrollToEl(el), 100);
   }
-
-  function go() {
-    const route = parseRoute();
-    queue = queue.then(() => apply(route)).catch((err) => console.error(err));
-  }
-
-  window.addEventListener('hashchange', go);
-
-  return { start: go, highlight, get current() { return current; } };
 }

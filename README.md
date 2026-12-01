@@ -1,6 +1,6 @@
 # Ikrom Muzadi — Abstract Digital Universe
 
-Website portofolio statis (HTML, CSS, Vanilla JS) dengan lingkungan 3D interaktif (Three.js), animasi GSAP + ScrollTrigger, dan smooth scroll Lenis. Tidak butuh backend, database, atau build step.
+Website portofolio statis berbentuk **landing page satu halaman** (HTML, CSS, Vanilla JS). Bagian atas (hero) memakai semesta 3D interaktif (Three.js); animasi dengan GSAP dan smooth scroll dengan Lenis. Tidak butuh backend, database, atau build step.
 
 > **Creative Designer & Developer** — *Turning Ideas Into Creative Digital Experiences.*
 
@@ -39,34 +39,26 @@ portfolio/
 │   ├── fonts/            # Space Grotesk & Inter (woff2, OFL)
 │   └── icons/            # favicon + tools/ (logo software, Devicon)
 ├── css/
-│   ├── style.css         # design system + komponen dasar
-│   ├── animations.css    # keyframes, state reveal, Kurangi animasi
-│   ├── responsive.css    # laptop, tablet, ponsel
-│   └── components.css    # beranda (dock), ikon, tombol Beranda, kartu software
+│   ├── style.css         # design system + semua bagian halaman
+│   ├── animations.css    # keyframes, efek muncul, mode Matikan animasi
+│   └── responsive.css    # laptop, tablet, ponsel
 └── js/
     ├── projects.js       # ⭐ SEMUA KONTEN (profil, skill, pengalaman, proyek)
-    ├── render.js         # membangun ruang & studi kasus dari projects.js
-    ├── scene.js          # semesta 3D: inti, partikel, 5 portal, kamera
-    ├── navigation.js     # router hash, transisi portal, menu, lightbox
-    ├── animations.js     # reveal, magnetic button, kursor, tilt, warp
+    ├── render.js         # membangun semua bagian halaman & detail proyek
+    ├── scene.js          # semesta 3D di hero: inti, partikel, 5 objek, kamera
+    ├── navigation.js     # menu, penanda bagian aktif, galeri masonry, detail proyek, lightbox
+    ├── animations.js     # animasi teks hero, muncul saat scroll, smooth scroll
     ├── icons.js          # ikon UI (Lucide) sebagai SVG inline
-    ├── main.js           # urutan boot: loader → welcome → hub
-    └── vendor/           # three.js (sudah di-tree-shake), gsap, ScrollTrigger, lenis
+    ├── main.js           # urutan boot: loader → halaman → semesta 3D
+    └── vendor/           # three.js (sudah di-tree-shake), gsap, lenis
 ```
 
-### Peta navigasi (hybrid)
+### Urutan halaman
 
-| URL | Isi |
-|---|---|
-| `#/` | Beranda (semesta 3D + menu kartu) |
-| `#/design` | Galeri Desain Grafis |
-| `#/uiux` · `#/uiux/classhub` · `#/uiux/ngajiyuk` | Desain UI/UX + detail proyek |
-| `#/dev` · `#/dev/<id>` | Website & Program + detail proyek |
-| `#/about` · `#/about/skills` · `#/about/experience` | Tentang Saya, Keahlian, Pengalaman |
-| `#/contact` | Kontak |
-| `#/work` | Semua Karya |
+Beranda (hero 3D) → Tentang → Keahlian → Karya Desain → UI/UX → Website → Pengalaman → Kontak.
+Menu atas (di ponsel: tombol **Menu**) langsung menggulir ke tiap bagian. Objek 3D di hero juga bisa diklik untuk menuju bagiannya. Detail proyek dan gambar besar terbuka di atas halaman dan ditutup dengan tombol **Kembali**/**Tutup** atau tombol Esc.
 
-Semua bisa dicapai lewat objek 3D, lewat 5 kartu menu di Beranda, **dan** lewat menu/bar atas. Di setiap halaman ada tombol **← Beranda**. Link langsung (mis. `…/#/uiux/ngajiyuk`) melewati intro otomatis.
+Galeri desain memakai **tata letak masonry**: setiap gambar tampil utuh sesuai ukurannya, dan diletakkan ke kolom yang paling pendek, jadi tidak ada ruang kosong (4 kolom di desktop, 3 di tablet, 2 di ponsel).
 
 ---
 
@@ -76,9 +68,8 @@ Semua teks dan data ada di **`js/projects.js`**. Field yang `null` / kosong akan
 
 **Yang masih perlu Anda isi / konfirmasi:**
 
-- [ ] `profile.photo` — foto profil (mis. `assets/images/about/profile.webp`, rasio 4:5). Selama kosong, tampil monogram "IM".
 - [ ] `profile.linkedin`, `profile.github`, `profile.behance` — otomatis tampil di Kontak jika diisi.
-- [ ] **CLASSHUB** — ekspor layar Figma ke `screens`, link `prototype`. Selama kosong, tampil papan ikon fitur ("Ilustrasi konsep fitur").
+- [ ] **CLASSHUB** — sedang disembunyikan (`hidden: true`) karena belum selesai. Hapus baris itu, lalu isi `screens` (ekspor Figma) untuk menampilkannya lagi.
 - [ ] **NgajiYuk** — link `prototype` Figma (opsional), `problem`, `process`.
 - [ ] **IUP-Exchange** & **Detak Nasional** — `status` masih `'tbc'` (label status disembunyikan). Ubah ke `'completed'` bila sudah selesai; isi `role` dan `link`.
 - [ ] **Detak Nasional** — screenshot situs belum bisa dibuat karena zip-nya tidak berisi database (`.sql`). Saat ini yang tampil adalah logo & banner aslinya.
@@ -98,9 +89,9 @@ Nilai `status` yang tersedia: `completed`, `prototype`, `concept`, `in-progress`
 
 ## Aksesibilitas & performa
 
-- **Lewati Intro**, tombol **Kurangi animasi** (tersimpan di browser, dan mengikuti setelan sistem `prefers-reduced-motion`).
-- Navigasi keyboard: Tab ke kartu menu, panah ← → untuk berpindah, Enter untuk masuk, Esc untuk kembali ke Beranda.
-- Jika WebGL tidak tersedia, portal berubah menjadi grid kartu biasa — semua konten tetap bisa diakses.
+- Tombol **Matikan animasi** di footer (tersimpan di browser, dan otomatis mengikuti setelan sistem `prefers-reduced-motion`).
+- Bisa dipakai dengan keyboard: Tab untuk berpindah, Enter untuk membuka, Esc untuk menutup detail/gambar.
+- Jika WebGL tidak tersedia, hero tampil tanpa 3D — semua konten tetap bisa diakses.
 - Kualitas 3D otomatis turun di perangkat lemah (jumlah partikel, pixel ratio), dan render berhenti saat tab tidak aktif atau saat konten menutupi kanvas.
 - Gambar WebP + `loading="lazy"`; Three.js hanya memuat modul yang dipakai (±148 KB gzip).
 
@@ -143,7 +134,7 @@ Penggunaan layanan gratis mengikuti ketentuan masing-masing platform (GitHub, Cl
 ## Lisensi pihak ketiga
 
 - [Three.js](https://threejs.org) — MIT (`js/vendor/three.LICENSE`)
-- [GSAP & ScrollTrigger](https://gsap.com) — GSAP Standard License (gratis, termasuk penggunaan komersial)
+- [GSAP](https://gsap.com) — GSAP Standard License (gratis, termasuk penggunaan komersial)
 - [Lenis](https://github.com/darkroomengineering/lenis) — MIT
 - Space Grotesk & Inter — SIL Open Font License
 - [Lucide](https://lucide.dev) (ikon UI) — ISC (`assets/icons/LUCIDE-LICENSE`)

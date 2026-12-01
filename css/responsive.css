@@ -1,79 +1,54 @@
 /* =========================================================================
-   responsive.css — laptop, tablet and phone adjustments
+   responsive.css — laptop, tablet, ponsel
    ========================================================================= */
-@media (max-width: 1180px) {
+@media (max-width: 1100px) {
   .topnav { display: none; }
-  .crumbs { flex: 1; }
-  .approach { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .menu-btn { display: inline-flex; }
+  .hero__inner > * { max-width: 30rem; }
 }
 
-@media (max-width: 960px) {
-  :root { --topbar-h: 68px; }
-  .brand__text small { display: none; }
-  .room__hero-text { max-width: 100%; }
-  .room__hero { justify-content: flex-end; }
-  .section__head { grid-template-columns: 1fr; align-items: start; }
-  .case, .dev-item, .about-grid { grid-template-columns: 1fr; }
-  .case:nth-child(even) .case__visual, .dev-item:nth-child(even) .dev-item__visual { order: 0; }
-  .case__visual { min-height: 0; }
+@media (max-width: 900px) {
+  :root { --topbar-h: 64px; }
+  .about-grid, .case, .exp-grid, .contact__grid { grid-template-columns: 1fr; }
   .profile-card { position: relative; top: 0; max-width: 420px; }
-  .gallery { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .work-card, .work-card--half { grid-column: span 3; }
-  .work-card--wide { grid-column: span 6; }
-  .work-card--offset { margin-top: 0; }
-  .skill-cards { grid-template-columns: 1fr; }
-  .tl-item { grid-template-columns: 1fr; gap: .4rem; }
-  .cert-list li { grid-template-columns: 6rem 1fr; }
-  .cert-list span:last-child { grid-column: 2; }
+  .exp-grid > div:last-child { padding-top: 0; }
+  .dev-grid { grid-template-columns: 1fr; }
   .cs-section { grid-template-columns: 1fr; }
-  .work-row { grid-template-columns: 2.5rem minmax(0, 1fr) auto; }
-  .work-row__area, .work-row__cat { display: none; }
-  .hub__map { display: none; }
-  .scroll-cue { display: none; }
-  .welcome__grid { grid-template-columns: 1fr; grid-template-areas: "meta" "name" "copy" "actions" "hint"; gap: 1.2rem; }
-  .welcome__actions { justify-content: flex-start; }
-  .welcome__name .line--indent { padding-left: 8vw; }
+  .skill-cards { grid-template-columns: 1fr; }
+  .portal-labels { display: none; }
+  /* Ponsel/tablet: teks di atas, semesta 3D di bawah */
+  .hero { align-items: flex-start; }
+  .hero__inner { padding-bottom: 46vh; }
+  .hero__inner > * { max-width: 100%; }
 }
 
 @media (max-width: 640px) {
-  .crumbs { display: none; }
-  .topbar { justify-content: space-between; }
-  .welcome { align-items: flex-end; }
-  .welcome__meta { gap: 1rem; font-size: .66rem; }
-  .welcome__actions .btn { flex: 1 1 auto; }
-  .gallery { grid-template-columns: 1fr; }
-  .work-card, .work-card--half, .work-card--wide { grid-column: auto; }
-  .approach { grid-template-columns: 1fr; }
-  .phone-stack { height: 420px; }
-  .phone { width: 160px; }
-  .phone:nth-child(2) { transform: translate(-102%, -44%) rotate(-7deg) scale(.82); }
-  .phone:nth-child(3) { transform: translate(2%, -44%) rotate(7deg) scale(.82); }
-  .panel__float { width: 30%; right: -2%; }
-  .hub__panel { display: none; }
-  .hub__desc { display: none; }
-  .hub__title { font-size: 1.8rem; margin: .3rem 0 .5rem; }
-  .hub__hint { top: auto; bottom: 1.3rem; left: var(--gutter); transform: none; font-size: .62rem; }
-  .portal-label { padding: .35rem .7rem .35rem .4rem; font-size: .8rem; }
-  .portal-label__sub { display: none; }
-  .utils { bottom: .9rem; }
-  .util-btn__label { display: none; }
-  .util-btn { width: 34px; padding: 0; justify-content: center; }
+  .brand__text small { display: none; }
+  .topbar__cta { display: none; }
+  .hero__name { font-size: clamp(3rem, 16vw, 4.4rem); }
+  .hero__actions .btn { flex: 1 1 auto; }
+  .hero__stats { gap: 1.4rem; }
+  .hero__stats b { font-size: 1.6rem; }
+  .hero__stats span { font-size: .78rem; }
+  .hero__inner { padding-bottom: 42vh; }
+  .interest-list, .approach { grid-template-columns: 1fr; }
+  .facts > div { grid-template-columns: 1fr; gap: .15rem; }
+  .tools-grid { grid-template-columns: 1fr 1fr; }
+  .tool { grid-template-columns: 1fr; row-gap: .55rem; }
+  .tool .tool-ico { grid-row: auto; }
+  .masonry, .masonry__col { gap: .6rem; }
+  .work-card__info { padding: .55rem .65rem .65rem; }
+  .work-card__title { font-size: .86rem; }
+  .work-card__cat { font-size: .72rem; }
+  .work-card__zoom { font-size: .68rem; padding: .25rem .5rem; }
+  .phone-stack { height: 400px; }
+  .phone { width: 150px; }
+  .phone:nth-child(2) { transform: translate(-102%, -45%) rotate(-7deg) scale(.82); }
+  .phone:nth-child(3) { transform: translate(2%, -45%) rotate(7deg) scale(.82); }
+  .contact__actions .btn { flex: 1 1 100%; }
+  .site-foot { flex-direction: column; align-items: flex-start; }
   .lightbox__figure { padding: 4.5rem 1rem 5rem; }
   .lightbox__nav { top: auto; bottom: 1rem; transform: none; }
-  .contact-actions .btn { flex: 1 1 100%; }
+  .lightbox__close { top: .8rem; right: .8rem; }
   .cs-screens { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .signal { right: 4%; top: 14%; }
-  .menu__group { display: block; }
-  .menu__sub { padding-left: 3.5rem; gap: .5rem 1.2rem; }
-}
-
-/* touch devices: hints and no hover-only affordances */
-@media (hover: none), (pointer: coarse) {
-  .hint-desktop { display: none; }
-  .hint-touch { display: inline; }
-  .work-preview { display: none; }
-}
-
-@media (min-width: 1800px) {
-  :root { --gutter: 6rem; }
 }

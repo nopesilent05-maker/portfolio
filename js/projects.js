@@ -26,7 +26,7 @@ export const profile = {
   roleId: 'Desainer Kreatif & Developer',
   tagline: 'Mengubah Ide Menjadi Pengalaman Digital yang Kreatif.',
   location: 'Bogor, Jawa Barat',
-  photo: null, // mis. 'assets/images/about/profile.webp' (rasio 4:5)
+  photo: 'assets/images/about/profile.webp', // rasio 4:5
   email: 'ikrommuzadi05@gmail.com',
   whatsapp: '6287762337692',
   whatsappDisplay: '+62 877 6233 7692',
@@ -323,6 +323,7 @@ export const designWorks = [
 export const uiuxProjects = [
   {
     id: 'classhub',
+    hidden: true,   // disembunyikan dulu — proyek belum selesai. Hapus baris ini untuk menampilkan lagi.
     title: 'CLASSHUB',
     kicker: 'Pusat Informasi Kelas & Manajemen Proyek',
     status: 'concept',

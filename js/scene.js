@@ -38,30 +38,32 @@ const OUT = /* glsl */ `
    Asymmetric composition. Landscape for wide screens, a vertical
    constellation for portrait phones. */
 const LAYOUTS = {
+  // Hero landing page: teks di kiri, semesta di kanan.
   wide: {
     camera: { pos: [0, 1.1, 18.5], target: [0, 0.2, 0], fov: 45 },
-    welcome: { pos: [1.5, 0.4, 25], target: [-4.4, 0.2, 0], fov: 42 },
-    core: [2.4, 1.2, -4.5],
-    scale: 1,
+    welcome: { pos: [6, 4, 62], target: [5.5, 0.5, 0], fov: 50 },
+    core: [6.2, 0.6, -4],
+    scale: 0.92,
     portals: {
-      design: [-2.9, 3.5, 0],
-      uiux: [-1.2, -0.4, 2.4],
-      dev: [6.6, 3.2, -1.5],
-      about: [7.4, -0.5, 1.2],
-      contact: [-7.2, -0.6, 0.6],
+      design: [2.4, 3.6, 0.4],
+      dev: [9.0, 3.8, -1.2],
+      about: [10.6, -1.6, 0.8],
+      uiux: [3.2, -2.2, 2.2],
+      contact: [6.8, -3.4, 3.0],
     },
   },
+  // Ponsel: teks di atas, semesta di bagian bawah layar.
   tall: {
     camera: { pos: [0, 0.4, 23], target: [0, 0.4, 0], fov: 50 },
-    welcome: { pos: [0, -3.6, 26], target: [0, -5.4, 0], fov: 50 },
-    core: [0, 1.6, -8],
-    scale: 0.72,
+    welcome: { pos: [0, -2, 62], target: [0, -4.6, 0], fov: 55 },
+    core: [0, -5.4, -8],
+    scale: 0.7,
     portals: {
-      design: [-2.6, 3.4, 0],
-      uiux: [0, 4.6, -1.5],
-      dev: [2.6, 3.4, 0],
-      about: [-1.45, -0.2, 0.6],
-      contact: [1.45, -0.2, 0.6],
+      design: [-2.5, -3.5, 0],
+      uiux: [0, -2.7, -1.5],
+      dev: [2.5, -3.5, 0],
+      about: [-1.45, -7.1, 0.6],
+      contact: [1.45, -7.1, 0.6],
     },
   },
 };
@@ -477,7 +479,7 @@ export function createUniverse(canvas, opts) {
   /* ---------- layout */
   let layoutKey = null; let layout = LAYOUTS.wide;
   function applyLayout(animate) {
-    const key = window.innerWidth / window.innerHeight < 0.85 ? 'tall' : 'wide';
+    const key = (canvas.clientWidth || window.innerWidth) / (canvas.clientHeight || window.innerHeight) < 0.85 ? 'tall' : 'wide';
     if (key === layoutKey) return false;
     layoutKey = key; layout = LAYOUTS[key];
     coreGroup.position.fromArray(layout.core);
@@ -550,7 +552,8 @@ export function createUniverse(canvas, opts) {
   const emit = (type, v) => listeners[type].forEach((fn) => fn(v));
 
   function pick(clientX, clientY) {
-    const ndc = new THREE.Vector2((clientX / window.innerWidth) * 2 - 1, -(clientY / window.innerHeight) * 2 + 1);
+    const r = canvas.getBoundingClientRect();
+    const ndc = new THREE.Vector2(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
     raycaster.setFromCamera(ndc, camera);
     const res = raycaster.intersectObjects(hits, false);
     return res.length ? res[0].object.userData.portal : null;
@@ -566,12 +569,14 @@ export function createUniverse(canvas, opts) {
   let drag = null;
   function onPointerDown(e) {
     if (e.target !== canvas || state.mode !== 'hub') return;
-    drag = { x: e.clientX, y: e.clientY, moved: 0, last: e.clientX, t: performance.now() };
-    canvas.setPointerCapture?.(e.pointerId);
+    drag = { x: e.clientX, y: e.clientY, moved: 0, last: e.clientX, t: performance.now(), mouse: e.pointerType === 'mouse' };
+    if (drag.mouse) canvas.setPointerCapture?.(e.pointerId);
   }
   function onPointerMove(e) {
-    state.pointer.set((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
+    const cr = canvas.getBoundingClientRect();
+    state.pointer.set(((e.clientX - cr.left) / cr.width) * 2 - 1, -((e.clientY - cr.top) / cr.height) * 2 + 1);
     if (state.mode !== 'hub') return;
+    if (drag && !drag.mouse) { drag.moved += Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y); return; }
     if (drag) {
       const dx = e.clientX - drag.last; drag.last = e.clientX;
       drag.moved += Math.abs(dx) + Math.abs(e.clientY - drag.y) * 0.01;
@@ -598,7 +603,7 @@ export function createUniverse(canvas, opts) {
 
   /* ---------- resize */
   function resize() {
-    const w = window.innerWidth; const h = window.innerHeight;
+    const w = canvas.clientWidth || window.innerWidth; const h = canvas.clientHeight || window.innerHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
     starMat.uniforms.uPR.value = renderer.getPixelRatio();
@@ -615,7 +620,7 @@ export function createUniverse(canvas, opts) {
   const _v = new THREE.Vector3();
   function updateLabels() {
     if (state.mode !== 'hub' && state.mode !== 'intro') return;
-    const w = window.innerWidth; const h = window.innerHeight;
+    const w = canvas.clientWidth; const h = canvas.clientHeight;
     order.forEach((id) => {
       const el = labels[id]; if (!el) return;
       const p = portals[id];
@@ -698,11 +703,11 @@ export function createUniverse(canvas, opts) {
 
     // camera
     state.roomScrollSmooth = damp(state.roomScrollSmooth, state.roomScroll, 4, rawDt);
-    const par = state.mode === 'hub' || state.mode === 'welcome' ? 1 : 0.35;
+    const par = 1;
     camera.position.copy(rig.pos);
     camera.position.x += state.pointerSmooth.x * 0.9 * par;
     camera.position.y += state.pointerSmooth.y * 0.55 * par;
-    if (state.mode === 'room') { camera.position.z += state.roomScrollSmooth * 4; camera.position.y += state.roomScrollSmooth * 1.6; }
+    camera.position.z += state.roomScrollSmooth * 7; camera.position.y -= state.roomScrollSmooth * 2;
     camera.lookAt(rig.target);
     if (Math.abs(camera.fov - rig.fov) > 0.01) { camera.fov = rig.fov; camera.updateProjectionMatrix(); }
 
@@ -819,7 +824,7 @@ export function createUniverse(canvas, opts) {
     /** Screen position of a portal — used as the origin of the warp transition. */
     screenPosition(id) {
       const v = portalWorld(id).project(camera);
-      return { x: (v.x * 0.5 + 0.5) * window.innerWidth, y: (-v.y * 0.5 + 0.5) * window.innerHeight };
+      return { x: (v.x * 0.5 + 0.5) * canvas.clientWidth, y: (-v.y * 0.5 + 0.5) * canvas.clientHeight };
     },
 
     hover(id) { setHovered(id); },
