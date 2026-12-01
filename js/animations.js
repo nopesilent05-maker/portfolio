@@ -22,13 +22,61 @@ export function introReveal() {
 
 /** Elemen [data-reveal] muncul halus saat masuk layar. */
 export function initReveal(root = document) {
+  // Kartu galeri ikut dianimasikan walau tidak diberi data-reveal di HTML.
+  root.querySelectorAll('.jrow .work-card, .dev-card__media').forEach((el) => el.setAttribute('data-reveal', ''));
   const els = [...root.querySelectorAll('[data-reveal]')];
-  if (isReduced() || !('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('is-in')); return; }
+  const secs = [...root.querySelectorAll('.sec')];
+  if (isReduced() || !('IntersectionObserver' in window)) {
+    els.forEach((el) => el.classList.add('is-in')); secs.forEach((s) => s.classList.add('is-shown')); return;
+  }
   document.documentElement.classList.add('reveal-on');
+
+  // Elemen yang dimulai terpotong (clip-path) tidak terdeteksi masuk layar,
+  // jadi yang diamati adalah induknya.
+  const CLIPPED = '.work-card, .dev-card__media, .case__visual, .profile-card, .sec-head';
+  const watch = new Map();
+  els.forEach((el) => {
+    const t = el.matches(CLIPPED) ? el.parentElement : el;
+    if (!watch.has(t)) watch.set(t, []);
+    watch.get(t).push(el);
+  });
+  // Elemen yang masuk layar bersamaan muncul bergantian (stagger), urut dari atas-kiri.
+  const show = (targets) => {
+    const batch = targets.flatMap((t) => { io.unobserve(t); const list = watch.get(t) || []; watch.delete(t); return list; });
+    batch.sort((a, b) => {
+      const ra = a.getBoundingClientRect(); const rb = b.getBoundingClientRect();
+      return Math.abs(ra.top - rb.top) > 24 ? ra.top - rb.top : ra.left - rb.left;
+    });
+    batch.forEach((el, i) => {
+      if (el.classList.contains('is-in')) return;
+      el.style.setProperty('--rd', `${Math.min(i * 85, 680)}ms`);
+      el.classList.add('is-in');
+      // setelah selesai, hapus jeda supaya efek hover tetap responsif
+      setTimeout(() => { el.style.removeProperty('--rd'); el.classList.add('is-done'); }, 1400 + Math.min(i * 85, 680));
+    });
+  };
   const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.01 });
-  els.forEach((el) => io.observe(el));
+    show(entries.filter((e) => e.isIntersecting).map((e) => e.target));
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.01 });
+  watch.forEach((_, t) => io.observe(t));
+  // Kalau halaman melompat jauh (scroll cepat / klik menu), elemen yang sudah
+  // terlewati tidak memicu observer — tampilkan juga.
+  let ticking = false;
+  const sweep = () => {
+    ticking = false;
+    const vh = window.innerHeight;
+    const passed = [...watch.keys()].filter((t) => t.getBoundingClientRect().top < vh * 0.92);
+    if (passed.length) show(passed);
+    if (!watch.size) window.removeEventListener('scroll', onScroll);
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(sweep); } };
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Efek tingkat section (kata latar meluncur, garis cahaya) — sekali saja.
+  const so = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-shown'); so.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  secs.forEach((s) => so.observe(s));
 }
 
 /** Smooth scroll untuk mouse/trackpad (dimatikan saat animasi dimatikan). */

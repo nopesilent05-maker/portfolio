@@ -42,14 +42,14 @@ const LAYOUTS = {
   wide: {
     camera: { pos: [0, 1.1, 18.5], target: [0, 0.2, 0], fov: 45 },
     welcome: { pos: [6, 4, 62], target: [5.5, 0.5, 0], fov: 50 },
-    core: [6.2, 0.6, -4],
-    scale: 0.92,
+    core: [7, 0.4, -4],
+    scale: 0.95,
     portals: {
-      design: [2.4, 3.6, 0.4],
-      dev: [9.0, 3.8, -1.2],
-      about: [10.6, -1.6, 0.8],
-      uiux: [3.2, -2.2, 2.2],
-      contact: [6.8, -3.4, 3.0],
+      design: [0.6, 2.4, 0.4],
+      dev: [12.2, 2.6, -1.2],
+      about: [14.2, -1.8, 0.8],
+      uiux: [-0.4, -2.4, 1.6],
+      contact: [7.2, -3.0, 2.6],
     },
   },
   // Ponsel: teks di atas, semesta di bagian bawah layar.
@@ -512,7 +512,7 @@ export function createUniverse(canvas, opts) {
 
   /* Desktop: kamera dihitung otomatis supaya SEMUA objek muat utuh di sisi
      kanan layar (teks hero di kiri), berapa pun ukuran layarnya. */
-  const VIEW = { center: 0.7, half: 0.25, fill: 0.78 };
+  const VIEW = { center: 0.69, half: 0.29, fill: 0.70, lift: 0.9 };
   function hubRig() {
     const c = layout.camera;
     if (layoutKey !== 'wide') return { pos: new THREE.Vector3().fromArray(c.pos), target: new THREE.Vector3().fromArray(c.target), fov: c.fov };
@@ -525,7 +525,7 @@ export function createUniverse(canvas, opts) {
     const fov = c.fov; const t = Math.tan(THREE.MathUtils.degToRad(fov / 2));
     const aspect = (canvas.clientWidth || window.innerWidth) / (canvas.clientHeight || window.innerHeight);
     const d = Math.max(hy / (VIEW.fill * t), hx / (VIEW.half * 2 * t * aspect)) * 1.08 + 3;
-    return { pos: new THREE.Vector3(cx, cy + 0.8, d), target: new THREE.Vector3(cx, cy, 0), fov };
+    return { pos: new THREE.Vector3(cx, cy - VIEW.lift + 0.6, d), target: new THREE.Vector3(cx, cy - VIEW.lift, 0), fov };
   }
   function applyViewOffset(w, h) {
     if (layoutKey === 'wide') camera.setViewOffset(w, h, -(VIEW.center - 0.5) * w, 0, w, h);

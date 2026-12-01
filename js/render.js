@@ -88,8 +88,6 @@ function about() {
         <div class="about-text">${profile.intro.map((p) => `<p data-reveal>${esc(p)}</p>`).join('')}</div>
         <h3 class="sub-title" data-reveal>Minat profesional</h3>
         <ul class="interest-list">${profile.interests.map((t) => `<li data-reveal>${icon(t.icon)}<span>${esc(t.text)}</span></li>`).join('')}</ul>
-        <h3 class="sub-title" data-reveal>Cara saya bekerja</h3>
-        <ol class="approach">${profile.approach.map((a, i) => `<li data-reveal><span class="approach__ico">${icon(a.icon)}</span><span class="approach__step">Langkah ${i + 1}</span><b>${esc(a.title)}</b><p>${esc(a.text)}</p></li>`).join('')}</ol>
       </div>
     </div>
   </section>`;

@@ -371,7 +371,7 @@ export const devProjects = [
     id: 'iup-exchange',
     title: 'IUP-Exchange',
     kicker: 'Website company profile perusahaan tambang',
-    status: 'completed',
+    status: 'live',
     platform: 'Website (desktop & ponsel)',
     summary: 'Website company profile untuk IUP-Exchange, perusahaan mediasi dan monetisasi aset tambang di Indonesia. Satu halaman panjang yang memperkenalkan perusahaan, komitmen transparansi, produk unggulan (IUP Brokerage, Commodities, Management Services), layanan, dan formulir kontak.',
     goal: 'Memberi calon klien gambaran yang jelas dan meyakinkan tentang perusahaan, produk, dan cara menghubunginya.',
@@ -385,7 +385,7 @@ export const devProjects = [
       { icon: 'compass', name: 'Dua bahasa', text: 'Pilihan bahasa Inggris / Indonesia dengan GTranslate.' },
       { icon: 'smartphone', name: 'Responsif', text: 'Tata letak menyesuaikan desktop dan ponsel.' },
     ],
-    link: '', repo: '',
+    link: 'https://iup-exchange.com/', repo: '',
     gallery: [
       { title: 'Halaman utama', text: 'Bagian pertama langsung menjelaskan apa yang ditawarkan perusahaan, dengan foto lokasi tambang sebagai latar dan empat kartu info cepat.',
         items: [dv('iup-desktop', 'Hero — desktop'), dv('iup-commitment', 'Komitmen transparansi')] },
