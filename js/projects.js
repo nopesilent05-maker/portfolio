@@ -28,9 +28,9 @@ export const profile = {
   tagline: 'Mengubah Ide Menjadi Pengalaman Digital yang Kreatif.',
   location: 'Bogor, Jawa Barat',
   photo: 'assets/images/about/profile.webp', // rasio 4:5
-  email: 'ikrommuzadi05@gmail.com',
-  whatsapp: '6287762337692',
-  whatsappDisplay: '+62 877 6233 7692',
+  email: 'nopesilent05@gmail.com',
+  whatsapp: '6287760337692',
+  whatsappDisplay: '+62 877 6033 7692',
   linkedin: '',  // mis. 'https://www.linkedin.com/in/nama-anda'
   github: '',    // mis. 'https://github.com/nama-anda'
   behance: '',   // mis. 'https://www.behance.net/nama-anda'
