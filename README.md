@@ -75,14 +75,13 @@ Semua teks dan data ada di **`js/projects.js`**. Field yang `null` / kosong akan
 - [ ] `profile.linkedin`, `profile.github`, `profile.behance` — otomatis tampil di Kontak jika diisi.
 - [ ] **CLASSHUB** — sedang disembunyikan (`hidden: true`) karena belum selesai. Hapus baris itu, lalu isi `screens` (ekspor Figma) untuk menampilkannya lagi.
 - [ ] **NgajiYuk** — link `prototype` Figma (opsional), `problem`, `process`.
-- [ ] **IUP-Exchange** & **Detak Nasional** — `status` masih `'tbc'` (label status disembunyikan). Ubah ke `'completed'` bila sudah selesai; isi `role` dan `link`.
-- [ ] **Detak Nasional** — screenshot situs belum bisa dibuat karena zip-nya tidak berisi database (`.sql`). Saat ini yang tampil adalah logo & banner aslinya.
+- [ ] **IUP-Exchange** — `status` masih `'tbc'` (label status disembunyikan). Ubah ke `'completed'` bila sudah selesai; isi `role` dan `link`.
 - [ ] Menambah gambar ke proyek: tambahkan item ke `gallery` proyek tersebut di `js/projects.js` (`device`: desktop / mobile / wide).
 - [ ] Kategori **Identitas Brand** belum ada karyanya, jadi tidak ditampilkan. Kategori muncul otomatis begitu ada karya dengan kategori itu.
 
 Bagian yang datanya kosong (`null` / `''` / `[]`) **otomatis disembunyikan** dari website, jadi pengunjung tidak melihat bagian yang "bolong".
 
-Nilai `status` yang tersedia: `completed`, `prototype`, `concept`, `in-progress`, `tbc` (to be confirmed).
+Nilai `status` yang tersedia: `completed`, `live` (Online), `prototype`, `concept`, `in-progress`, `tbc` (to be confirmed).
 
 ### Menambah karya desain
 
