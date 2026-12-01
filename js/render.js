@@ -3,7 +3,7 @@
    ========================================================================= */
 import {
   profile, skills, tools, timeline, certificates, designCategories, designWorks,
-  uiuxProjects, devProjects, STATUS,
+  uiuxProjects, devProjects, STATUS, shotsOf,
 } from './projects.js';
 import { icon } from './icons.js';
 
@@ -164,11 +164,12 @@ function uiuxSec() {
     <div class="wrap">
       ${head('smartphone', 'Desain UI/UX', 'Merancang aplikasi yang mudah dipakai', 'Dari alur pengguna sampai tampilan akhir.')}
       ${list.map((p) => {
-        const find = (re, k) => p.screens.find((s) => re.test(s.src)) || p.screens[k];
+        const shots = shotsOf(p);
+        const find = (re, k) => shots.find((s) => re.test(s.src)) || shots[k];
         const pick = [find(/dashboard/, 0), find(/materi\./, 1), find(/kuis/, 2)].filter(Boolean);
         return `
       <article class="case">
-        <div class="case__visual" data-reveal><div class="phone-stack">${pick.map((s) => `<div class="phone"><img src="${s.src}" alt="${esc(s.alt)}" loading="lazy" decoding="async"></div>`).join('')}</div></div>
+        <a class="case__visual" href="proyek.html?id=${p.id}" aria-label="Lihat detail ${esc(p.title)}" data-reveal><div class="phone-stack">${pick.map((s) => `<div class="phone"><img src="${s.src}" alt="${esc(p.title)} — ${esc(s.caption)}" loading="lazy" decoding="async"></div>`).join('')}</div></a>
         <div class="case__info">
           <h3 class="case__title" data-reveal>${esc(p.title)}</h3>
           <p class="case__kicker" data-reveal>${esc(p.kicker)}</p>
@@ -176,7 +177,7 @@ function uiuxSec() {
           <div class="case__meta" data-reveal>${status(p.status)}<span class="tag">${esc(p.platform)}</span></div>
           <ul class="mini-features" data-reveal>${p.features.map((f) => `<li>${icon(f.icon)}${esc(f.name)}</li>`).join('')}</ul>
           <div class="case__actions" data-reveal>
-            <button class="btn btn--primary" type="button" data-project="uiux:${p.id}">Lihat detail & semua layar ${icon('arrow-right')}</button>
+            <a class="btn btn--primary" href="proyek.html?id=${p.id}">Lihat detail & semua layar ${icon('arrow-right')}</a>
           </div>
         </div>
       </article>`;
@@ -187,21 +188,25 @@ function uiuxSec() {
 
 /* ------------------------------------------------------------ website & program */
 function devCard(p) {
-  const desk = p.screens.find((s) => s.device === 'desktop' || s.device === 'brand');
-  const mob = p.screens.find((s) => s.device === 'mobile');
-  const cover = desk || mob;
+  const shots = shotsOf(p);
+  const desk = shots.find((s) => s.device === 'desktop');
+  const mob = shots.find((s) => s.device === 'mobile');
+  const wide = shots.find((s) => s.device === 'wide');
+  const cover = desk || mob || wide;
+  const n = shots.length;
   return `
   <article class="dev-card" data-reveal>
-    <button class="dev-card__media ${desk ? '' : 'dev-card__media--phone'}" type="button" data-project="dev:${p.id}" aria-label="Lihat detail ${esc(p.title)}">
-      ${cover ? `<img src="${cover.src}" alt="${esc(cover.alt)}" loading="lazy" decoding="async">` : icon('code-xml')}
-    </button>
+    <a class="dev-card__media ${!desk && mob ? 'dev-card__media--phone' : ''}" href="proyek.html?id=${p.id}" aria-label="Lihat detail ${esc(p.title)}">
+      ${cover ? `<img src="${cover.src}" alt="${esc(p.title)} — ${esc(cover.caption)}" loading="lazy" decoding="async">` : icon('code-xml')}
+      ${n > 1 ? `<span class="dev-card__count">${icon('image')} ${n} gambar</span>` : ''}
+    </a>
     <div class="dev-card__body">
       <div class="dev-card__top"><h3>${esc(p.title)}</h3>${status(p.status)}</div>
       <p class="dev-card__kicker">${esc(p.kicker)}</p>
       <p class="dev-card__summary">${esc(p.summary)}</p>
       ${tags(p.tech)}
       <div class="dev-card__actions">
-        <button class="btn btn--primary btn--sm" type="button" data-project="dev:${p.id}">Lihat detail ${icon('arrow-right')}</button>
+        <a class="btn btn--primary btn--sm" href="proyek.html?id=${p.id}">Lihat detail ${icon('arrow-right')}</a>
         ${p.link ? `<a class="btn btn--ghost btn--sm" href="${esc(p.link)}" target="_blank" rel="noopener">Kunjungi situs ${icon('external-link')}</a>` : ''}
       </div>
     </div>
@@ -212,7 +217,7 @@ function devSec() {
   return `
   <section class="sec" id="web" aria-labelledby="web-title">
     <div class="wrap">
-      ${head('code-xml', 'Website & Program', 'Website dan aplikasi yang saya buat', 'Klik salah satu untuk melihat fitur, teknologi, dan semua tangkapan layarnya.')}
+      ${head('code-xml', 'Website & Program', 'Website dan aplikasi yang saya buat', 'Klik salah satu untuk membuka halaman detailnya: fitur, teknologi, dan semua tangkapan layarnya.')}
       <div class="dev-grid">${shown(devProjects).map(devCard).join('')}</div>
     </div>
   </section>`;
@@ -224,7 +229,7 @@ function expSec() {
   <section class="sec sec--alt" id="pengalaman" aria-labelledby="pengalaman-title">
     <div class="wrap exp-grid">
       <div>
-        ${head('briefcase', 'Pengalaman', 'Pengalaman & pendidikan', 'Diurutkan dari yang paling awal.')}
+        ${head('briefcase', 'Pengalaman', 'Pengalaman & pendidikan', 'Diurutkan dari yang terbaru.')}
         <ol class="timeline">${timeline.map((t) => `
           <li class="tl-item" data-reveal>
             <span class="tl-item__ico">${icon(t.icon)}</span>
@@ -280,63 +285,6 @@ function contactSec() {
   </section>`;
 }
 
-/* ------------------------------------------------------------ detail proyek */
-function csSection(label, ico, body) {
-  return `<section class="cs-section"><p class="cs-section__label"><span class="cs-section__ico">${icon(ico)}</span>${esc(label)}</p><div class="cs-section__body">${body}</div></section>`;
-}
-function screensGrid(list) {
-  const wide = list.some((x) => x.device !== 'mobile');
-  return `<div class="cs-screens ${wide ? 'cs-screens--desk' : ''}">${list.map((sc, j) => `<button class="cs-screen cs-screen--${sc.device || 'mobile'}" type="button" data-shot="${j}"><span class="cs-screen__img"><img src="${sc.src}" alt="${esc(sc.alt)}" loading="lazy" decoding="async"></span><span class="cs-screen__cap">${icon('eye')} ${esc(sc.caption || sc.alt)}</span></button>`).join('')}</div>`;
-}
-
-export function getProject(area, id) { return shown(area === 'uiux' ? uiuxProjects : devProjects).find((p) => p.id === id); }
-
-export function renderCaseStudy(area, id) {
-  const list = shown(area === 'uiux' ? uiuxProjects : devProjects);
-  const i = list.findIndex((p) => p.id === id);
-  if (i < 0) return null;
-  const p = list[i];
-  const all = [...shown(uiuxProjects).map((x) => ['uiux', x]), ...shown(devProjects).map((x) => ['dev', x])];
-  const k = all.findIndex(([a, x]) => a === area && x.id === id);
-  const [nArea, next] = all[(k + 1) % all.length];
-  const s = [];
-  if (area === 'uiux') {
-    s.push(csSection('Gambaran umum', 'info', `<p>${esc(p.summary)}</p>`));
-    if (p.goal) s.push(csSection('Tujuan', 'target', `<p>${esc(p.goal)}</p>`));
-    if (p.problem) s.push(csSection('Masalah yang diselesaikan', 'lightbulb', `<p>${esc(p.problem)}</p>`));
-    if (p.process) s.push(csSection('Proses desain', 'compass', `<ol class="cs-list">${p.process.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>`));
-    if (Array.isArray(p.userFlow)) s.push(csSection('Alur pengguna', 'arrow-right', `<ol class="cs-flow">${p.userFlow.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>`));
-    s.push(csSection('Fitur', 'layers', `<ul class="cs-features">${p.features.map((f) => `<li><span class="cs-features__ico">${icon(f.icon)}</span><b>${esc(f.name)}</b><p>${esc(f.text)}</p></li>`).join('')}</ul>`));
-    if (p.screens.length) s.push(csSection('Tampilan aplikasi', 'smartphone', `<p class="cs-hint">${icon('mouse-pointer-click')} Klik layar mana pun untuk memperbesar.</p>${screensGrid(p.screens)}`));
-    if (p.prototype) s.push(csSection('Prototipe', 'play', `<a class="btn btn--primary" href="${esc(p.prototype)}" target="_blank" rel="noopener">Buka prototipe Figma ${icon('external-link')}</a>`));
-  } else {
-    s.push(csSection('Tentang proyek', 'info', `<p>${esc(p.summary)}</p>`));
-    if (p.features) s.push(csSection('Fitur', 'layers', `<ul class="cs-list">${p.features.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>`));
-    if (p.screens.length) s.push(csSection(p.visual === 'brand' ? 'Aset visual' : 'Tangkapan layar', 'image', `<p class="cs-hint">${icon('mouse-pointer-click')} Klik gambar untuk memperbesar.</p>${screensGrid(p.screens)}`));
-    if (p.result) s.push(csSection('Hasil', 'check', `<p>${esc(p.result)}</p>`));
-    if (p.link || p.repo) s.push(csSection('Tautan', 'external-link', `<div class="case__actions" style="margin:0">${p.link ? `<a class="btn btn--primary" href="${esc(p.link)}" target="_blank" rel="noopener">Kunjungi situs ${icon('external-link')}</a>` : ''}${p.repo ? `<a class="btn btn--ghost" href="${esc(p.repo)}" target="_blank" rel="noopener">Repository ${icon('external-link')}</a>` : ''}</div>`));
-    if (p.related) s.push(csSection('Lihat juga', 'arrow-right', `<button class="link-arrow" type="button" data-project="${p.related.replace('/', ':')}">Studi kasus desain UI/UX-nya</button>`));
-  }
-  const meta = [
-    status(p.status) && `<div><dt>Status</dt><dd>${status(p.status)}${p.statusNote ? `<p class="cs-meta__note">${esc(p.statusNote)}</p>` : ''}</dd></div>`,
-    p.role && `<div><dt>Peran saya</dt><dd>${esc(p.role)}</dd></div>`,
-    `<div><dt>${area === 'uiux' ? 'Tools' : 'Teknologi'}</dt><dd>${area === 'uiux' ? toolChips(p.tools) : tags(p.tech)}</dd></div>`,
-    p.platform && `<div><dt>Platform</dt><dd>${esc(p.platform)}</dd></div>`,
-  ].filter(Boolean).join('');
-  const html = `
-    <header class="cs-hero">
-      <p class="cs-hero__kicker">${esc(p.kicker)}</p>
-      <h2 class="cs-hero__title" id="detail-title" tabindex="-1">${esc(p.title)}</h2>
-      <dl class="cs-meta">${meta}</dl>
-    </header>
-    ${s.join('')}
-    <footer class="cs-next">
-      ${all.length > 1 ? `<button class="next-link" type="button" data-project="${nArea}:${next.id}"><span class="next-link__eyebrow">Proyek berikutnya</span><b>${esc(next.title)} ${icon('arrow-right')}</b></button>` : ''}
-      <button class="btn btn--ghost" type="button" data-close-detail>${icon('arrow-left')} Kembali ke halaman utama</button>
-    </footer>`;
-  return { html, project: p };
-}
-
 /* ------------------------------------------------------------ publik */
 export function renderPage(main) {
   main.innerHTML = hero() + about() + skillsSec() + designSec() + uiuxSec() + devSec() + expSec() + contactSec();
@@ -347,4 +295,4 @@ export function renderNav(navEl, menuEl) {
   menuEl.innerHTML = links.map((s) => `<li><a href="#${s.id}" data-nav="${s.id}"><span class="menu__ico">${icon(s.icon)}</span><b>${esc(s.label)}</b></a></li>`).join('');
 }
 export function findWork(id) { return designWorks.find((w) => w.id === id); }
-export { profile, icon };
+export { profile, icon, esc, status, tags, toolChips };

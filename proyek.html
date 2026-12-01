@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Detail Proyek — Ikrom Muzadi</title>
+  <meta name="description" content="Detail proyek dari portofolio Ikrom Muzadi — desainer kreatif dan developer.">
+  <meta name="theme-color" content="#090B10">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="assets/images/og-cover.jpg">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/project.css">
+  <script>
+    (function () {
+      var d = document.documentElement; d.classList.remove('no-js'); d.classList.add('js');
+      var saved = null; try { saved = localStorage.getItem('motion'); } catch (e) {}
+      var reduce = saved ? saved === 'reduced' : window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      d.dataset.motion = reduce ? 'reduced' : 'full';
+    })();
+  </script>
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/lenis.min.js" defer></script>
+  <script type="module" src="js/project-page.js"></script>
+</head>
+<body class="project-page">
+  <a class="skip-link" href="#project">Langsung ke konten</a>
+
+  <header class="topbar is-solid" id="topbar">
+    <a class="brand" href="index.html" aria-label="Ikrom Muzadi — ke halaman utama">
+      <span class="brand__mark" aria-hidden="true">IM</span>
+      <span class="brand__text"><b>Ikrom Muzadi</b><small>Desainer Kreatif &amp; Developer</small></span>
+    </a>
+    <a class="btn btn--ghost btn--sm" id="back-link" href="index.html#web"><span data-ico="arrow-left"></span> Kembali ke portofolio</a>
+    <a class="btn btn--primary btn--sm topbar__cta" href="index.html#kontak">Hubungi Saya</a>
+  </header>
+
+  <main id="project" tabindex="-1"></main>
+
+  <p class="sr-only" id="announcer" aria-live="polite"></p>
+  <noscript><div class="noscript"><h1>Detail proyek</h1><p>Halaman ini membutuhkan JavaScript. <a href="index.html">Kembali ke portofolio</a>.</p></div></noscript>
+</body>
+</html>

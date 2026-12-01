@@ -96,26 +96,17 @@ export const tools = {
 };
 
 /* ------------------------------------------------- PENGALAMAN & PENDIDIKAN
-   Urut kronologis. Tanggal diambil dari CV. */
+   Urut dari yang terbaru. Tanggal diambil dari CV. */
 export const timeline = [
   {
-    period: '2020 — 2023', type: 'Pendidikan', icon: 'graduation-cap',
-    title: 'SMK Negeri 1 Cibinong',
-    subtitle: 'Jurusan Multimedia',
+    period: 'Agu 2023 — Sekarang', type: 'Freelance', icon: 'sparkles',
+    title: 'Freelance Spesialis Multimedia',
+    subtitle: 'Mandiri',
     points: [
-      'Konsentrasi di bidang Multimedia.',
-      'Sertifikat kompetensi BNSP bidang Multimedia (KKNI Level II).',
-      'Nilai rata-rata akhir: 83,71.',
-    ],
-  },
-  {
-    period: 'Jul 2022 — Okt 2022', type: 'Magang', icon: 'briefcase',
-    title: 'PT ASEANBAY',
-    subtitle: 'Magang · Desain Grafis & Pengembangan Web (Digital Marketing)',
-    points: [
-      'Mendesain flyer dan poster digital sesuai target pasar.',
-      'Mengelola dan memantau website penjualan.',
-      'Menulis artikel deskripsi produk untuk pemasaran.',
+      'Jasa desain grafis — poster, banner, flyer, dan lainnya.',
+      'Pembuatan website landing page.',
+      'Logo dan ilustrasi sesuai keinginan klien.',
+      'Editing video bergaya sinematik & tipografi; undangan pernikahan digital.',
     ],
   },
   {
@@ -129,26 +120,35 @@ export const timeline = [
     ],
   },
   {
-    period: 'Agu 2023 — Okt 2024', type: 'Freelance', icon: 'sparkles',
-    title: 'Freelance Spesialis Multimedia',
-    subtitle: 'Mandiri',
+    period: 'Jul 2022 — Okt 2022', type: 'Magang', icon: 'briefcase',
+    title: 'PT ASEANBAY',
+    subtitle: 'Magang · Desain Grafis & Pengembangan Web (Digital Marketing)',
     points: [
-      'Jasa desain grafis — poster, banner, flyer, dan lainnya.',
-      'Pembuatan website landing page.',
-      'Logo dan ilustrasi sesuai keinginan klien.',
-      'Editing video bergaya sinematik & tipografi; undangan pernikahan digital.',
+      'Mendesain flyer dan poster digital sesuai target pasar.',
+      'Mengelola dan memantau website penjualan.',
+      'Menulis artikel deskripsi produk untuk pemasaran.',
+    ],
+  },
+  {
+    period: '2020 — 2023', type: 'Pendidikan', icon: 'graduation-cap',
+    title: 'SMK Negeri 1 Cibinong',
+    subtitle: 'Jurusan Multimedia',
+    points: [
+      'Konsentrasi di bidang Multimedia.',
+      'Sertifikat kompetensi BNSP bidang Multimedia (KKNI Level II).',
+      'Nilai rata-rata akhir: 83,71.',
     ],
   },
 ];
 
 export const certificates = [
-  { date: 'Mei 2023', title: 'Sertifikat Kompetensi — Jasa Multimedia (KKNI Level II)', issuer: 'BNSP · LSP SMK Negeri 1 Cibinong' },
-  { date: 'Agu 2023', title: 'Sertifikat Kompetensi — Desainer Grafis Muda', issuer: 'BNSP · LSP BBPLK Bekasi' },
-  { date: 'Okt 2025', title: 'Seminar Wajib Entrepreneur — peserta', issuer: 'BSI Entrepreneur Center, Universitas BSI' },
-  { date: 'Des 2025', title: 'Sekolah Pasar Modal — peserta', issuer: 'Phillip Sekuritas Indonesia' },
-  { date: 'Jun 2026', title: 'Workshop UI/UX — From Idea to Interface', issuer: 'HIMSI Universitas BSI Kampus Kota Bogor' },
-  { date: 'Jun 2026', title: 'Uji Profisiensi Sistem Basis Data — hasil: Expert (14 JP)', issuer: 'PT Iner Corp Indonesia' },
   { date: 'Agu 2026', title: 'Barak Jurnalistik 2026 — peserta', issuer: 'Radar Bogor' },
+  { date: 'Jun 2026', title: 'Uji Profisiensi Sistem Basis Data — hasil: Expert (14 JP)', issuer: 'PT Iner Corp Indonesia' },
+  { date: 'Jun 2026', title: 'Workshop UI/UX — From Idea to Interface', issuer: 'HIMSI Universitas BSI Kampus Kota Bogor' },
+  { date: 'Des 2025', title: 'Sekolah Pasar Modal — peserta', issuer: 'Phillip Sekuritas Indonesia' },
+  { date: 'Okt 2025', title: 'Seminar Wajib Entrepreneur — peserta', issuer: 'BSI Entrepreneur Center, Universitas BSI' },
+  { date: 'Agu 2023', title: 'Sertifikat Kompetensi — Desainer Grafis Muda', issuer: 'BNSP · LSP BBPLK Bekasi' },
+  { date: 'Mei 2023', title: 'Sertifikat Kompetensi — Jasa Multimedia (KKNI Level II)', issuer: 'BNSP · LSP SMK Negeri 1 Cibinong' },
 ];
 
 /* -------------------------------------------------------- DESAIN GRAFIS */
@@ -243,14 +243,6 @@ export const designWorks = [
     images: [img('banner-petarung', 'Banner lebar “Petarung Baja dari Timur”', 2.5)],
   },
   {
-    id: 'safety-week-2023',
-    title: 'Agenda Safety Week 2023',
-    category: 'Poster',
-    year: '2023',
-    text: 'Poster agenda pekan keselamatan kerja di industri — ilustrasi petugas K3, gambar pabrik, dan jadwal kegiatan berwarna untuk setiap unit.',
-    images: [img('safety-week', 'Poster “Agenda Safety Week 2023” berisi jadwal kegiatan setiap unit', 0.667)],
-  },
-  {
     id: 'mlbb-tournament',
     title: 'Turnamen MLBB Lonestar',
     category: 'Poster',
@@ -306,20 +298,15 @@ export const designWorks = [
     text: 'Manipulasi foto yang dibingkai dalam tampilan antarmuka Photoshop — potret ganda, elemen kolase, dan tulisan script, untuk konten kreatif pribadi.',
     images: [img('bring-creativity', 'Manipulasi foto “Bring Us The Creativity” di dalam bingkai antarmuka Photoshop', 0.8)],
   },
-  {
-    id: 'memorial-exhibition',
-    title: 'Memorial Exhibition',
-    category: 'Manipulasi Foto',
-    year: null,
-    text: 'Manipulasi foto yang menempatkan foto-foto pribadi di dalam bingkai galeri berukir di ruang museum, ditambah karya “pameran” berisi kode QR.',
-    images: [
-      img('memori-1', 'Manipulasi foto — foto berbingkai di ruang museum bernuansa merah', 0.666),
-      img('memori-2', 'Karya Memorial Exhibition dengan bingkai emas dan kode QR', 0.666),
-    ],
-  },
 ];
 
-/* ------------------------------------------------------------ DESAIN UI/UX */
+/* ------------------------------------------------------------ PROYEK (UI/UX & WEBSITE)
+   Setiap proyek punya halaman sendiri: proyek.html?id=<id>
+   gallery = kelompok gambar yang tampil berurutan di halaman detail.
+   device: 'desktop' | 'mobile' | 'wide' (diagram/banner, selebar halaman) */
+const ui = (f, caption) => ({ src: `assets/images/ui-ux/ngajiyuk-${f}.webp`, caption, device: 'mobile' });
+const dv = (f, caption, device = 'desktop') => ({ src: `assets/images/dev/${f}.webp`, caption, device });
+
 export const uiuxProjects = [
   {
     id: 'classhub',
@@ -328,9 +315,7 @@ export const uiuxProjects = [
     kicker: 'Pusat Informasi Kelas & Manajemen Proyek',
     status: 'concept',
     platform: 'Aplikasi web',
-    summary: 'Konsep satu tempat bagi sebuah kelas untuk menyimpan informasi dan mengerjakan tugas proyek (Project Based Learning): pengumuman di papan kelas, pengelolaan kelompok dan tugas, serta progres proyek yang terlihat jelas.',
-    goal: 'Menyatukan informasi kelas, kerja kelompok PBL, tugas, dan progres ke dalam satu tempat — tidak tersebar di banyak saluran.',
-    problem: null,
+    summary: 'Konsep satu tempat bagi sebuah kelas untuk menyimpan informasi dan mengerjakan tugas proyek (Project Based Learning).',
     role: 'Desain UI/UX',
     tools: ['figma'],
     features: [
@@ -342,11 +327,8 @@ export const uiuxProjects = [
       { icon: 'list-todo', name: 'Kelola tugas', text: 'Membagi dan memantau tugas di dalam kelompok.' },
       { icon: 'trending-up', name: 'Progres proyek', text: 'Kemajuan setiap proyek dalam sekali lihat.' },
     ],
-    process: null,
-    userFlow: null,
-    wireframes: [],
-    screens: [],     // tambahkan ekspor Figma: [{ src, alt, caption }]
-    prototype: '',   // link prototipe Figma
+    gallery: [],     // tambahkan ekspor Figma
+    prototype: '',
   },
   {
     id: 'ngajiyuk',
@@ -357,7 +339,6 @@ export const uiuxProjects = [
     platform: 'Aplikasi web (tampilan ponsel)',
     summary: 'Aplikasi yang membantu pemula belajar Islam secara bertahap. Materi dibagi ke 10 level — mulai dari Syahadat, Wudhu, dan Salat sampai Iman, Akhlak, Thaharah, Sirah, dan Adab — dan setiap materi diakhiri kuis berwaktu yang memberi XP. XP membuka level berikutnya, sehingga kemajuan belajar selalu terlihat.',
     goal: 'Memberi pemula jalur belajar yang sederhana, terstruktur, dan menyemangati, dengan kemajuan yang bisa dilihat.',
-    problem: null,
     role: 'Desain UI/UX dan pengembangan aplikasi',
     tools: ['figma', 'html', 'css', 'javascript', 'php', 'mysql'],
     features: [
@@ -369,46 +350,51 @@ export const uiuxProjects = [
       { icon: 'clock', name: 'Fitur harian', text: 'Jadwal salat, doa harian dengan pencarian, surat pendek, dan catatan kajian.' },
       { icon: 'settings', name: 'Pengaturan', text: 'Profil, tema gelap/terang, dan pengingat.' },
     ],
-    process: null,
     userFlow: ['Splash', 'Sambutan', 'Daftar / Masuk', 'Beranda', 'Pilih materi', 'Baca materi', 'Kerjakan kuis', 'Dapat XP', 'Level berikutnya terbuka'],
-    wireframes: [],
-    screens: [
-      ['index', 'Splash screen'], ['welcome', 'Sambutan'], ['login', 'Masuk'], ['register', 'Daftar'],
-      ['dashboard', 'Beranda dengan level & XP'], ['materi', 'Modul materi'], ['materi-isi', 'Isi materi'],
-      ['latihan', 'Daftar latihan kuis'], ['kuis', 'Kuis berwaktu'], ['perjalanan', 'Fokus belajar per level'],
-      ['jadwal-solat', 'Jadwal salat'], ['doa-harian', 'Doa harian'], ['surat-pendek', 'Surat pendek'],
-      ['catatan', 'Catatan kajian'], ['setting', 'Pengaturan'],
-    ].map(([f, c]) => ({ src: `assets/images/ui-ux/ngajiyuk-${f}.webp`, alt: `NgajiYuk — layar ${c}`, caption: c })),
+    gallery: [
+      { title: 'Masuk & daftar', text: 'Pengguna baru disambut splash screen dan halaman sambutan, lalu bisa membuat akun atau masuk. Ilustrasi dan warna hijau dipakai agar terasa ramah untuk pemula.',
+        items: [ui('index', 'Splash screen'), ui('welcome', 'Sambutan'), ui('login', 'Masuk'), ui('register', 'Daftar')] },
+      { title: 'Belajar bertahap', text: 'Beranda menampilkan level dan XP pengguna. Materi disusun per level; setiap materi dibuka di halaman bacaan singkat, dan halaman “Fokus Belajar” menunjukkan apa yang harus diselesaikan untuk naik level.',
+        items: [ui('dashboard', 'Beranda dengan level & XP'), ui('materi', 'Modul materi'), ui('materi-isi', 'Isi materi'), ui('perjalanan', 'Fokus belajar per level')] },
+      { title: 'Latihan & kuis', text: 'Setiap materi punya kuis pilihan ganda dengan batas waktu. Jawaban benar memberi XP yang menaikkan level.',
+        items: [ui('latihan', 'Daftar latihan kuis'), ui('kuis', 'Kuis berwaktu')] },
+      { title: 'Fitur harian', text: 'Fitur pendukung ibadah sehari-hari: jadwal salat, doa harian yang bisa dicari, surat pendek, catatan kajian, dan pengaturan tema.',
+        items: [ui('jadwal-solat', 'Jadwal salat'), ui('doa-harian', 'Doa harian'), ui('surat-pendek', 'Surat pendek'), ui('catatan', 'Catatan kajian'), ui('setting', 'Pengaturan')] },
+    ],
+    related: 'ngajiyuk-web',
     prototype: '',
   },
 ];
 
-/* ---------------------------------------------------- WEBSITE & PROGRAM */
 export const devProjects = [
   {
     id: 'iup-exchange',
     title: 'IUP-Exchange',
     kicker: 'Website company profile perusahaan tambang',
     status: 'tbc',        // ubah ke 'completed' bila sudah selesai (dan isi `link` jika masih online)
+    platform: 'Website (desktop & ponsel)',
     summary: 'Website company profile untuk IUP-Exchange, perusahaan mediasi dan monetisasi aset tambang di Indonesia. Satu halaman panjang yang memperkenalkan perusahaan, komitmen transparansi, produk unggulan (IUP Brokerage, Commodities, Management Services), layanan, dan formulir kontak.',
-    tech: ['WordPress', 'Elementor', 'Astra', 'WPForms', 'GTranslate'],
+    goal: 'Memberi calon klien gambaran yang jelas dan meyakinkan tentang perusahaan, produk, dan cara menghubunginya.',
+    tech: ['WordPress', 'Elementor', 'Astra', 'Essential Addons', 'WPForms', 'GTranslate'],
     features: [
-      'Hero dengan tombol ajakan dan kartu info cepat (jam layanan, dukungan, area layanan, kontak)',
-      'Produk unggulan beserta kisaran harganya',
-      'Daftar layanan: investasi & pendanaan, legal & perjanjian, data & valuasi, operasional lapangan',
-      'Formulir kontak (WPForms) dan bagian lokasi kantor',
-      'Pilihan bahasa Inggris / Indonesia',
-      'Tampilan responsif untuk desktop dan ponsel',
+      { icon: 'monitor', name: 'Hero & info cepat', text: 'Tombol ajakan dan kartu info: jam layanan, dukungan, area layanan, kontak.' },
+      { icon: 'layers', name: 'Produk unggulan', text: 'Tiga produk dengan kisaran harga yang mudah dibandingkan.' },
+      { icon: 'briefcase', name: 'Daftar layanan', text: 'Investasi & pendanaan, legal, data & valuasi, operasional lapangan.' },
+      { icon: 'mail', name: 'Formulir kontak', text: 'Formulir WPForms dan info kantor di bagian bawah.' },
+      { icon: 'compass', name: 'Dua bahasa', text: 'Pilihan bahasa Inggris / Indonesia dengan GTranslate.' },
+      { icon: 'smartphone', name: 'Responsif', text: 'Tata letak menyesuaikan desktop dan ponsel.' },
     ],
     role: null,
-    result: null,
-    link: '',
-    repo: '',
-    screens: [
-      { src: 'assets/images/dev/iup-desktop.webp', alt: 'Website IUP-Exchange — tampilan desktop', device: 'desktop', caption: 'Beranda (desktop)' },
-      { src: 'assets/images/dev/iup-products.webp', alt: 'Website IUP-Exchange — produk unggulan', device: 'desktop', caption: 'Produk unggulan' },
-      { src: 'assets/images/dev/iup-services.webp', alt: 'Website IUP-Exchange — layanan dan formulir kontak', device: 'desktop', caption: 'Layanan & formulir kontak' },
-      { src: 'assets/images/dev/iup-mobile.webp', alt: 'Website IUP-Exchange — tampilan ponsel', device: 'mobile', caption: 'Beranda (ponsel)' },
+    link: '', repo: '',
+    gallery: [
+      { title: 'Halaman pembuka', text: 'Bagian pertama langsung menjelaskan apa yang ditawarkan perusahaan, dengan foto lokasi tambang sebagai latar dan empat kartu info cepat.',
+        items: [dv('iup-desktop', 'Hero — desktop')] },
+      { title: 'Komitmen & produk', text: 'Penjelasan komitmen transparansi perusahaan, lalu tiga produk unggulan dalam kartu yang berisi poin layanan dan kisaran harga.',
+        items: [dv('iup-commitment', 'Komitmen transparansi'), dv('iup-products', 'Produk unggulan')] },
+      { title: 'Layanan & kontak', text: 'Empat kelompok layanan disusun dalam grid, diikuti formulir kontak dan footer dengan info kontak perusahaan.',
+        items: [dv('iup-services', 'Layanan'), dv('iup-contact', 'Formulir kontak'), dv('iup-footer', 'Footer')] },
+      { title: 'Tampilan ponsel', text: 'Semua bagian ditumpuk menjadi satu kolom agar tetap nyaman dibaca di layar kecil.',
+        items: [dv('iup-mobile', 'Hero — ponsel', 'mobile'), dv('iup-mobile-2', 'Produk — ponsel', 'mobile'), dv('iup-mobile-3', 'Layanan — ponsel', 'mobile')] },
     ],
   },
   {
@@ -416,26 +402,26 @@ export const devProjects = [
     title: 'NgajiYuk — Aplikasi Web',
     kicker: 'Aplikasi belajar dengan PHP & MySQL',
     status: 'prototype',
-    summary: 'Versi kode dari desain NgajiYuk: aplikasi PHP bertampilan ponsel dengan akun pengguna, database MySQL berisi materi dan soal kuis, sistem level berbasis XP, dan fitur harian. Lihat juga studi kasusnya di Desain UI/UX.',
+    platform: 'Aplikasi web (tampilan ponsel)',
+    summary: 'Versi kode dari desain NgajiYuk: aplikasi PHP bertampilan ponsel dengan akun pengguna, database MySQL berisi materi dan soal kuis, sistem level berbasis XP, dan fitur harian.',
+    goal: 'Mengubah desain NgajiYuk menjadi aplikasi yang benar-benar bisa dipakai, lengkap dengan data materi dan kuis.',
     tech: ['PHP', 'MySQL', 'HTML', 'CSS', 'JavaScript'],
     features: [
-      'Daftar, masuk, keluar, dan lupa kata sandi (kata sandi di-hash)',
-      'Materi dan soal kuis disimpan di MySQL (30 materi dalam 10 level)',
-      'Kuis berwaktu yang memberi XP dan menaikkan level pengguna',
-      'Catatan kajian per pengguna (tambah & hapus)',
-      'Jadwal salat dari API publik',
-      'Pilihan tema gelap / terang',
+      { icon: 'users', name: 'Akun pengguna', text: 'Daftar, masuk, keluar, dan lupa kata sandi; kata sandi disimpan dalam bentuk hash.' },
+      { icon: 'database', name: 'Data di MySQL', text: '30 materi dalam 10 level dan soal kuisnya tersimpan di database.' },
+      { icon: 'trophy', name: 'Sistem XP & level', text: 'Kuis berwaktu memberi XP dan menaikkan level pengguna secara otomatis.' },
+      { icon: 'book-open', name: 'Catatan kajian', text: 'Catatan pribadi per pengguna (tambah & hapus).' },
+      { icon: 'clock', name: 'Jadwal salat', text: 'Diambil dari API publik secara langsung.' },
+      { icon: 'settings', name: 'Tema', text: 'Pilihan tema gelap / terang.' },
     ],
     role: null,
-    result: null,
-    link: '',
-    repo: '',
-    related: 'uiux/ngajiyuk',
-    screens: [
-      { src: 'assets/images/ui-ux/ngajiyuk-dashboard.webp', alt: 'NgajiYuk — beranda', device: 'mobile', caption: 'Beranda' },
-      { src: 'assets/images/ui-ux/ngajiyuk-kuis.webp', alt: 'NgajiYuk — kuis', device: 'mobile', caption: 'Kuis' },
-      { src: 'assets/images/ui-ux/ngajiyuk-jadwal-solat.webp', alt: 'NgajiYuk — jadwal salat', device: 'mobile', caption: 'Jadwal salat' },
-      { src: 'assets/images/dev/ngajiyuk-erd.svg', alt: 'Diagram ERD database NgajiYuk: tabel users, catatan, materi, dan kuis', device: 'diagram', caption: 'Struktur database (ERD)' },
+    link: '', repo: '',
+    related: 'ngajiyuk',
+    gallery: [
+      { title: 'Struktur database', text: 'Empat tabel utama: users (akun, XP, level), materi (isi pelajaran per level), kuis (soal & kunci jawaban per materi), dan catatan (catatan milik tiap pengguna).',
+        items: [{ src: 'assets/images/dev/ngajiyuk-erd.svg', caption: 'ERD database NgajiYuk', device: 'wide' }] },
+      { title: 'Aplikasi yang berjalan', text: 'Tangkapan layar dari aplikasi yang dijalankan secara lokal.',
+        items: [ui('dashboard', 'Beranda'), ui('kuis', 'Kuis'), ui('jadwal-solat', 'Jadwal salat'), ui('catatan', 'Catatan kajian')] },
     ],
   },
   {
@@ -443,23 +429,55 @@ export const devProjects = [
     title: 'Business Center DKV',
     kicker: 'Website jasa desain & katalog merchandise',
     status: 'completed',
-    summary: 'Website statis untuk Business Center DKV, yang melayani jasa desain dan merchandise. Berisi profil, penawaran jasa, daftar produk dengan halaman detail untuk tiap produk (kaos, hoodie, mug, tumbler, tote bag, gantungan kunci, photocard), tim, dan kontak. Dibangun dari template Bootstrap gratis (BootstrapMade) lalu disesuaikan.',
+    platform: 'Website statis',
+    summary: 'Website untuk Business Center DKV, yang melayani jasa desain dan merchandise. Berisi profil, penawaran jasa, daftar produk dengan halaman detail untuk tiap produk (kaos, hoodie, mug, tumbler, tote bag, gantungan kunci, photocard), tim, dan kontak. Dibangun dari template Bootstrap gratis (BootstrapMade) lalu disesuaikan.',
+    goal: 'Memperkenalkan Business Center DKV dan memudahkan calon pembeli melihat produk lalu menghubungi lewat WhatsApp.',
     tech: ['HTML', 'CSS', 'JavaScript', 'Bootstrap', 'AOS'],
     features: [
-      'Landing page dengan bagian tentang, penawaran, tim, dan kontak',
-      'Daftar produk dengan tujuh halaman detail produk',
-      'Animasi saat scroll (AOS) dan galeri gambar',
-      'Tombol kontak WhatsApp',
-      'Tampilan responsif',
+      { icon: 'monitor', name: 'Landing page', text: 'Bagian tentang, penawaran, tim, dan kontak dalam satu halaman.' },
+      { icon: 'layers', name: 'Katalog produk', text: 'Tujuh produk, masing-masing punya halaman detail.' },
+      { icon: 'image', name: 'Galeri produk', text: 'Slider foto di halaman detail produk.' },
+      { icon: 'sparkles', name: 'Animasi scroll', text: 'Elemen muncul halus saat di-scroll (AOS).' },
+      { icon: 'message-circle', name: 'Tombol WhatsApp', text: 'Tombol kontak WhatsApp yang selalu terlihat.' },
     ],
     role: 'Desain dan pembuatan front-end (tercantum di footer situs)',
-    result: null,
-    link: '',
+    link: '', repo: '',
+    gallery: [
+      { title: 'Halaman utama', text: 'Hero berwarna ungu dengan ilustrasi, lalu profil Business Center DKV dan empat layanan utama: desain grafis, percetakan, fotografi, dan web design.',
+        items: [dv('bc-desktop', 'Hero'), dv('bc-about', 'Tentang kami'), dv('bc-offers', 'Penawaran jasa')] },
+      { title: 'Katalog & detail produk', text: 'Daftar produk dalam grid foto. Setiap produk membuka halaman detail berisi slider foto, info bahan, harga, stok, dan deskripsi.',
+        items: [dv('bc-products', 'Daftar produk'), dv('bc-detail', 'Detail hoodie'), dv('bc-tshirt', 'Detail kaos'), dv('bc-tumbler', 'Detail tumbler')] },
+      { title: 'Kontak', text: 'Alamat, email, telepon, dan media sosial di bagian akhir halaman.',
+        items: [dv('bc-contact', 'Kontak & footer')] },
+    ],
+  },
+  {
+    id: 'flower-digital-book',
+    title: 'Flower Loading & Digital Book',
+    kicker: 'Buku digital interaktif untuk rencana kencan',
+    status: 'completed',
+    platform: 'Website (ponsel & desktop) · online di Netlify',
+    summary: 'Website interaktif berbentuk buku digital berisi rencana satu hari kencan sebagai kejutan ulang tahun. Dibuka dengan animasi bunga, lalu kotak kado, sebuah surat, dan kartu-kartu rencana yang muncul satu per satu — lengkap dengan jam, tempat, dan catatan kecil. Di akhir, semua rencana dirangkum dalam kartu “Peta Hari Kita” yang bisa disimpan sebagai gambar.',
+    goal: 'Menyampaikan rencana kencan dengan cara yang hangat dan berkesan, seperti membuka buku cerita kecil.',
+    tech: ['HTML', 'CSS', 'JavaScript', 'html2canvas', 'Netlify'],
+    features: [
+      { icon: 'sparkles', name: 'Animasi bunga', text: 'Layar pembuka dipenuhi bunga sebelum isi buku tampil.' },
+      { icon: 'award', name: 'Kotak kado', text: 'Kado yang dibuka untuk memulai cerita.' },
+      { icon: 'book-open', name: 'Surat & kartu bertahap', text: 'Surat pembuka, lalu kartu rencana yang muncul satu per satu dengan tombol “Hal kecil berikutnya”.' },
+      { icon: 'map-pin', name: 'Jadwal & tempat', text: 'Setiap kartu berisi jam, nama tempat, dan catatan singkat.' },
+      { icon: 'compass', name: 'Peta Hari Kita', text: 'Ringkasan seluruh rencana dalam satu linimasa bergambar.' },
+      { icon: 'download', name: 'Simpan sebagai gambar', text: 'Kartu ringkasan bisa diunduh ke galeri ponsel (html2canvas).' },
+    ],
+    role: 'Konsep, desain, dan pembuatan',
+    link: 'https://tourmaline-concha-2d0da4.netlify.app/',
     repo: '',
-    screens: [
-      { src: 'assets/images/dev/bc-desktop.webp', alt: 'Website Business Center DKV — beranda', device: 'desktop', caption: 'Beranda' },
-      { src: 'assets/images/dev/bc-products.webp', alt: 'Website Business Center DKV — daftar produk', device: 'desktop', caption: 'Daftar produk' },
-      { src: 'assets/images/dev/bc-detail.webp', alt: 'Website Business Center DKV — detail produk hoodie', device: 'desktop', caption: 'Detail produk' },
+    gallery: [
+      { title: 'Pembuka', text: 'Tombol “Masuk” di layar pertama membuka animasi bunga yang memenuhi layar, lalu kotak kado.',
+        items: [dv('flower-1', 'Layar masuk', 'mobile'), dv('flower-loading', 'Animasi bunga — desktop')] },
+      { title: 'Surat & kartu rencana', text: 'Isi buku dibaca pelan-pelan: surat pembuka, lalu satu kartu untuk setiap rencana, lengkap dengan jam dan tempat.',
+        items: [dv('flower-2', 'Surat pembuka', 'mobile'), dv('flower-3', 'Rencana 11.00', 'mobile'), dv('flower-4', 'Rencana 12.30', 'mobile'), dv('flower-5', 'Rencana 16.00', 'mobile')] },
+      { title: 'Peta Hari Kita', text: 'Semua rencana dirangkum dalam satu kartu linimasa bergambar yang bisa disimpan ke galeri.',
+        items: [dv('flower-6', 'Peta Hari Kita — ponsel', 'mobile'), dv('flower-desktop', 'Peta Hari Kita — desktop')] },
     ],
   },
   {
@@ -467,25 +485,37 @@ export const devProjects = [
     title: 'Detak Nasional',
     kicker: 'Portal berita berbasis WordPress',
     status: 'tbc',
-    summary: 'Proyek portal berita dengan WordPress dan Elementor. Pratinjau di sini menampilkan identitas visual situs — logo Detak Nasional, ikon huruf “D”, dan banner slot iklan header.',
+    platform: 'Website',
+    summary: 'Proyek portal berita dengan WordPress dan Elementor. Halaman ini menampilkan identitas visual situs — logo Detak Nasional, ikon huruf “D”, dan banner slot iklan header.',
     tech: ['WordPress', 'Elementor'],
     features: null,
     role: null,
-    result: null,
-    link: '',
-    repo: '',
-    visual: 'brand',      // tampilkan papan logo, bukan bingkai browser
-    screens: [
-      { src: 'assets/images/dev/detak-brand.webp', alt: 'Logo dan ikon Detak Nasional', device: 'brand', caption: 'Logo & ikon' },
-      { src: 'assets/images/dev/detak-banner.webp', alt: 'Banner slot iklan header Detak Nasional ukuran 970×90', device: 'banner', caption: 'Banner slot iklan header' },
+    link: '', repo: '',
+    visual: 'brand',
+    gallery: [
+      { title: 'Logo & ikon', text: 'Logo utama dan versi kotak warna untuk header, serta huruf “D” yang dipakai sebagai ikon situs.',
+        items: [dv('detak-brand', 'Logo & ikon', 'wide')] },
+      { title: 'Banner iklan header', text: 'Banner penanda slot iklan berukuran 970×90 piksel di bagian atas situs.',
+        items: [dv('detak-banner', 'Banner slot iklan header', 'wide')] },
     ],
   },
   /* Template proyek baru — salin, isi, lalu hapus `hidden: true`:
   {
     id: 'proyek-baru', title: 'Nama Proyek', kicker: 'Jenis proyek', status: 'completed',
-    summary: '…', tech: ['PHP'], features: ['…'], role: '…', result: '…', link: '', repo: '',
-    screens: [{ src: 'assets/images/dev/....webp', alt: '…', device: 'desktop', caption: '…' }],
+    summary: '…', tech: ['PHP'], features: [{ icon: 'layers', name: '…', text: '…' }], role: '…', link: '', repo: '',
+    gallery: [{ title: '…', text: '…', items: [{ src: 'assets/images/dev/....webp', caption: '…', device: 'desktop' }] }],
     hidden: true,
   },
   */
 ];
+
+/* Semua gambar sebuah proyek dalam satu daftar (dipakai kartu & penampil gambar). */
+export const shotsOf = (p) => (p.gallery || []).flatMap((g) => g.items);
+
+/* Cari proyek berdasarkan id (UI/UX maupun website). */
+export function findProject(id) {
+  const u = uiuxProjects.find((p) => p.id === id && !p.hidden);
+  if (u) return { area: 'uiux', project: u };
+  const d = devProjects.find((p) => p.id === id && !p.hidden);
+  return d ? { area: 'dev', project: d } : null;
+}

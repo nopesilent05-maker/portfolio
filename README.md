@@ -26,7 +26,8 @@ Atau di VS Code: ekstensi **Live Server** → *Open with Live Server*. Lalu buka
 
 ```
 portfolio/
-├── index.html            # kerangka halaman: loader, welcome, top bar, HUD, menu, dialog
+├── index.html            # landing page (semua bagian)
+├── proyek.html           # halaman detail proyek: proyek.html?id=<id>
 ├── _headers              # header cache & keamanan untuk Cloudflare Pages
 ├── assets/
 │   ├── images/
@@ -41,12 +42,15 @@ portfolio/
 ├── css/
 │   ├── style.css         # design system + semua bagian halaman
 │   ├── animations.css    # keyframes, efek muncul, mode Matikan animasi
-│   └── responsive.css    # laptop, tablet, ponsel
+│   ├── responsive.css    # laptop, tablet, ponsel
+│   └── project.css       # halaman detail proyek
 └── js/
     ├── projects.js       # ⭐ SEMUA KONTEN (profil, skill, pengalaman, proyek)
     ├── render.js         # membangun semua bagian halaman & detail proyek
     ├── scene.js          # semesta 3D di hero: inti, partikel, 5 objek, kamera
-    ├── navigation.js     # menu, penanda bagian aktif, galeri masonry, detail proyek, lightbox
+    ├── navigation.js     # menu, penanda bagian aktif, galeri masonry
+    ├── project-page.js   # isi halaman detail proyek
+    ├── lightbox.js       # penampil gambar layar penuh
     ├── animations.js     # animasi teks hero, muncul saat scroll, smooth scroll
     ├── icons.js          # ikon UI (Lucide) sebagai SVG inline
     ├── main.js           # urutan boot: loader → halaman → semesta 3D
@@ -56,7 +60,7 @@ portfolio/
 ### Urutan halaman
 
 Beranda (hero 3D) → Tentang → Keahlian → Karya Desain → UI/UX → Website → Pengalaman → Kontak.
-Menu atas (di ponsel: tombol **Menu**) langsung menggulir ke tiap bagian. Objek 3D di hero juga bisa diklik untuk menuju bagiannya. Detail proyek dan gambar besar terbuka di atas halaman dan ditutup dengan tombol **Kembali**/**Tutup** atau tombol Esc.
+Menu atas (di ponsel: tombol **Menu**) langsung menggulir ke tiap bagian. Objek 3D di hero juga bisa diklik untuk menuju bagiannya. Setiap proyek UI/UX dan website punya **halaman detail sendiri** (`proyek.html?id=...`) berisi ringkasan, tujuan, fitur, dan galeri tangkapan layar per bagian. Gambar besar dibuka dengan klik dan ditutup dengan tombol **Tutup** atau Esc.
 
 Galeri desain memakai **tata letak masonry**: setiap gambar tampil utuh sesuai ukurannya, dan diletakkan ke kolom yang paling pendek, jadi tidak ada ruang kosong (4 kolom di desktop, 3 di tablet, 2 di ponsel).
 
@@ -73,6 +77,7 @@ Semua teks dan data ada di **`js/projects.js`**. Field yang `null` / kosong akan
 - [ ] **NgajiYuk** — link `prototype` Figma (opsional), `problem`, `process`.
 - [ ] **IUP-Exchange** & **Detak Nasional** — `status` masih `'tbc'` (label status disembunyikan). Ubah ke `'completed'` bila sudah selesai; isi `role` dan `link`.
 - [ ] **Detak Nasional** — screenshot situs belum bisa dibuat karena zip-nya tidak berisi database (`.sql`). Saat ini yang tampil adalah logo & banner aslinya.
+- [ ] Menambah gambar ke proyek: tambahkan item ke `gallery` proyek tersebut di `js/projects.js` (`device`: desktop / mobile / wide).
 - [ ] Kategori **Identitas Brand** belum ada karyanya, jadi tidak ditampilkan. Kategori muncul otomatis begitu ada karya dengan kategori itu.
 
 Bagian yang datanya kosong (`null` / `''` / `[]`) **otomatis disembunyikan** dari website, jadi pengunjung tidak melihat bagian yang "bolong".

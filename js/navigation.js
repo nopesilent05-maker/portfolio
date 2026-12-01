@@ -1,10 +1,11 @@
 /* =========================================================================
    navigation.js — landing page satu halaman
    Menu atas + menu ponsel, penanda bagian aktif, galeri masonry dengan
-   filter, penampil gambar, dan detail proyek (dialog).
+   filter, dan penampil gambar. Detail proyek ada di halaman proyek.html.
    ========================================================================= */
-import { PORTALS, renderCaseStudy, findWork, getProject, profile } from './render.js';
+import { PORTALS, findWork, profile } from './render.js';
 import { isReduced, scrollToEl, pauseScroll } from './animations.js';
+import { initLightbox } from './lightbox.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -14,9 +15,8 @@ export function initNavigation({ scene }) {
   const body = document.body;
   const topbar = $('#topbar');
   const menu = $('#menu'); const menuBtn = $('#menu-btn');
-  const detail = $('#detail'); const detailScroll = $('#detail-scroll');
-  const lightbox = $('#lightbox');
   const announcer = $('#announcer');
+  const lightbox = initLightbox();
 
   /* ---------------------------------------------------------- tautan # → gulir halus */
   document.addEventListener('click', (e) => {
@@ -27,7 +27,6 @@ export function initNavigation({ scene }) {
     if (!el) return;
     e.preventDefault();
     closeMenu(false);
-    if (detail.open) closeDetail();
     scrollToEl(el);
     history.replaceState(null, '', id === 'beranda' ? location.pathname : `#${id}`);
   });
@@ -41,11 +40,10 @@ export function initNavigation({ scene }) {
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  const navLinks = () => $$('[data-nav]');
   const spy = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       if (!e.isIntersecting) return;
-      navLinks().forEach((l) => l.setAttribute('aria-current', String(l.dataset.nav === e.target.id)));
+      $$('[data-nav]').forEach((l) => l.setAttribute('aria-current', String(l.dataset.nav === e.target.id)));
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   $$('main > section[id]').forEach((s) => spy.observe(s));
@@ -85,10 +83,7 @@ export function initNavigation({ scene }) {
   const gallery = $('#gallery');
   const cards = $$('.work-card', gallery);
   let filter = 'all';
-  function colCount() {
-    const w = gallery.clientWidth;
-    return w >= 1100 ? 4 : w >= 720 ? 3 : 2;
-  }
+  const colCount = () => { const w = gallery.clientWidth; return w >= 1100 ? 4 : w >= 720 ? 3 : 2; };
   // Kartu ditaruh berurutan ke kolom yang paling pendek → rapat, tanpa celah.
   function layoutMasonry() {
     const n = colCount();
@@ -111,7 +106,11 @@ export function initNavigation({ scene }) {
 
   $('#karya').addEventListener('click', (e) => {
     const card = e.target.closest('[data-work]');
-    if (card) { openWork(card.dataset.work, card); return; }
+    if (card) {
+      const w = findWork(card.dataset.work);
+      if (w) lightbox.open(w.images.map((im) => ({ src: im.lg, alt: im.alt })), 0, w.title, card);
+      return;
+    }
     const chip = e.target.closest('[data-filter]');
     if (!chip) return;
     filter = chip.dataset.filter;
@@ -125,86 +124,7 @@ export function initNavigation({ scene }) {
   document.addEventListener('load', (e) => { if (e.target.tagName === 'IMG') e.target.classList.add('is-loaded'); }, true);
   $$('img').forEach((img) => { if (img.complete) img.classList.add('is-loaded'); });
 
-  /* ---------------------------------------------------------- penampil gambar */
-  const lb = { items: [], i: 0, title: '', trigger: null };
-  const lbImg = $('#lb-img');
-  function lbShow(i) {
-    lb.i = (i + lb.items.length) % lb.items.length;
-    const it = lb.items[lb.i];
-    lbImg.classList.add('is-loading');
-    lbImg.onload = () => lbImg.classList.remove('is-loading');
-    lbImg.src = it.src; lbImg.alt = it.alt;
-    $('#lb-title').textContent = lb.title;
-    $('#lb-alt').textContent = it.alt;
-    const multi = lb.items.length > 1;
-    $('#lb-count').textContent = multi ? `Gambar ${lb.i + 1} dari ${lb.items.length}` : '';
-    $('#lb-prev').hidden = !multi; $('#lb-next').hidden = !multi;
-    if (multi) { const n = new Image(); n.src = lb.items[(lb.i + 1) % lb.items.length].src; }
-  }
-  function openLightbox(items, i, title, trigger) {
-    Object.assign(lb, { items, title, trigger });
-    lbShow(i);
-    lightbox.showModal(); pauseScroll(true);
-    const g = gsap();
-    if (g && !isReduced()) g.fromTo(lightbox, { opacity: 0 }, { opacity: 1, duration: 0.3 });
-    $('#lb-close').focus({ preventScroll: true });
-  }
-  lightbox.addEventListener('close', () => { if (!detail.open) pauseScroll(false); lb.trigger?.focus({ preventScroll: true }); });
-  $('#lb-close').addEventListener('click', () => lightbox.close());
-  $('#lb-prev').addEventListener('click', () => lbShow(lb.i - 1));
-  $('#lb-next').addEventListener('click', () => lbShow(lb.i + 1));
-  lightbox.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') lbShow(lb.i - 1);
-    if (e.key === 'ArrowRight') lbShow(lb.i + 1);
-  });
-  lightbox.addEventListener('click', (e) => { if (e.target === lightbox || e.target.classList.contains('lightbox__stage')) lightbox.close(); });
-  let sx = null;
-  lightbox.addEventListener('pointerdown', (e) => { sx = e.clientX; });
-  lightbox.addEventListener('pointerup', (e) => { if (sx !== null && Math.abs(e.clientX - sx) > 50 && lb.items.length > 1) lbShow(lb.i + (e.clientX < sx ? 1 : -1)); sx = null; });
-
-  function openWork(id, trigger) {
-    const w = findWork(id); if (!w) return;
-    openLightbox(w.images.map((im) => ({ src: im.lg, alt: im.alt })), 0, w.title, trigger);
-  }
-
-  /* ---------------------------------------------------------- detail proyek */
-  let current = null; let detailTrigger = null;
-  function openDetail(area, id, trigger) {
-    const res = renderCaseStudy(area, id);
-    if (!res) return;
-    current = { area, id };
-    if (trigger) detailTrigger = trigger;
-    detailScroll.innerHTML = res.html;
-    detailScroll.scrollTop = 0;
-    if (!detail.open) {
-      detail.showModal(); pauseScroll(true);
-      const g = gsap();
-      if (g && !isReduced()) g.fromTo(detail, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' });
-    }
-    $('#detail-title', detail)?.focus({ preventScroll: true });
-    document.title = `${res.project.title} — Ikrom Muzadi`;
-  }
-  function closeDetail() {
-    if (!detail.open) return;
-    detail.close();
-  }
-  detail.addEventListener('close', () => {
-    current = null; pauseScroll(false);
-    document.title = 'Ikrom Muzadi — Desainer Kreatif & Developer';
-    detailTrigger?.focus({ preventScroll: true });
-  });
-  document.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-project]');
-    if (b) { const [area, id] = b.dataset.project.split(':'); openDetail(area, id, detail.open ? null : b); return; }
-    if (e.target.closest('[data-close-detail]')) { closeDetail(); return; }
-    const shot = e.target.closest('[data-shot]');
-    if (shot && current) {
-      const p = getProject(current.area, current.id);
-      openLightbox(p.screens.map((s) => ({ src: s.src, alt: s.alt })), Number(shot.dataset.shot), p.title, shot);
-    }
-  });
-
-  /* tautan langsung lama (#/...) atau #bagian saat halaman dibuka */
+  /* tautan langsung (#bagian) saat halaman dibuka, termasuk alamat lama (#/...) */
   const hash = location.hash.replace(/^#\/?/, '');
   if (hash) {
     const map = { about: 'tentang', design: 'karya', dev: 'web', contact: 'kontak', work: 'karya' };
