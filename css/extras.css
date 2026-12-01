@@ -1,0 +1,75 @@
+/* =========================================================================
+   extras.css — hero baru, background parallax, galeri baris rata,
+   tombol kembali ke atas. Dimuat paling akhir.
+   ========================================================================= */
+
+/* ------------------------------------------------------------ hero */
+.hero__inner { max-width: none; width: min(46%, 760px); margin: 0; padding-left: clamp(1.25rem, 6vw, 7rem); padding-right: 0; }
+.hero__inner > * { max-width: 100%; }
+.hero__eyebrow { display: inline-flex; align-items: center; gap: .9rem; font-family: var(--f-display); font-size: .95rem; letter-spacing: .22em; text-transform: uppercase; color: var(--ice); }
+.hero__eyebrow-line { width: 48px; height: 1px; background: currentColor; }
+.hero__name { font-size: clamp(3.2rem, 6.8vw, 7.8rem); margin: 1rem 0 1.4rem; }
+.hero__role { font-size: clamp(1.25rem, 1.9vw, 1.7rem); }
+.hero__tagline { max-width: 30rem; }
+.hero__fields { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2rem; }
+.hero__fields li { display: inline-flex; align-items: center; gap: .5rem; padding: .45rem .9rem; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(9, 11, 16, .45); backdrop-filter: blur(8px); font-size: .88rem; color: var(--text-2); }
+.hero__fields .ico { color: var(--ice); }
+
+/* ------------------------------------------------------------ background parallax */
+main { position: relative; z-index: 1; }
+.pbg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.pbg__layer { position: absolute; left: 0; right: 0; top: 0; height: 600vh; will-change: transform; }
+.pbg__grid { background-image: linear-gradient(rgba(167, 200, 232, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(167, 200, 232, .05) 1px, transparent 1px); background-size: 88px 88px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent); mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent); }
+.pbg__stars { background-repeat: repeat; }
+.pbg__stars--far { background-image: radial-gradient(1px 1px at 20px 30px, rgba(238, 241, 245, .5), transparent 60%), radial-gradient(1px 1px at 140px 190px, rgba(167, 200, 232, .45), transparent 60%), radial-gradient(1px 1px at 260px 90px, rgba(238, 241, 245, .35), transparent 60%); background-size: 320px 260px; }
+.pbg__stars--near { background-image: radial-gradient(1.6px 1.6px at 60px 120px, rgba(167, 200, 232, .7), transparent 60%), radial-gradient(1.4px 1.4px at 310px 40px, rgba(238, 241, 245, .55), transparent 60%), radial-gradient(2px 2px at 480px 300px, rgba(167, 200, 232, .5), transparent 60%); background-size: 560px 420px; }
+.pbg__orbs i { position: absolute; border-radius: 50%; filter: blur(70px); }
+.pbg__orbs i:nth-child(1) { width: 44vw; height: 44vw; left: -12vw; top: 110vh; background: rgba(49, 92, 155, .30); }
+.pbg__orbs i:nth-child(2) { width: 38vw; height: 38vw; right: -10vw; top: 200vh; background: rgba(49, 92, 155, .24); }
+.pbg__orbs i:nth-child(3) { width: 30vw; height: 30vw; left: 30vw; top: 320vh; background: rgba(167, 200, 232, .10); }
+.pbg__orbs i:nth-child(4) { width: 46vw; height: 46vw; right: 5vw; top: 430vh; background: rgba(49, 92, 155, .26); }
+.sec { overflow: hidden; }
+.sec > .wrap { position: relative; z-index: 1; }
+.sec--alt { background: linear-gradient(180deg, rgba(23, 28, 39, .42), rgba(23, 28, 39, .12)); }
+.sec__word { position: absolute; z-index: 0; top: clamp(1rem, 4vw, 3rem); right: -2vw; font-family: var(--f-display); font-weight: 700; font-size: clamp(5rem, 17vw, 17rem); line-height: .8; letter-spacing: -.05em; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px rgba(167, 200, 232, .12); pointer-events: none; user-select: none; will-change: transform; }
+.sec:nth-of-type(even) .sec__word { right: auto; left: -2vw; }
+.contact .sec__word { top: auto; bottom: 6rem; }
+[data-motion="reduced"] .pbg__layer { transform: none !important; }
+
+/* ------------------------------------------------------------ galeri baris rata */
+.justified { display: grid; gap: var(--gap, 14px); }
+.jrow { display: flex; gap: var(--gap, 14px); justify-content: center; }
+.jrow .work-card { position: relative; flex: none; border-radius: 12px; }
+.jrow .work-card__media { height: 100%; }
+.work-card__info { position: absolute; left: 0; right: 0; bottom: 0; padding: 2.4rem .9rem .8rem; background: linear-gradient(transparent, rgba(9, 11, 16, .9)); pointer-events: none; }
+.work-card__title { color: var(--text); text-shadow: 0 1px 8px rgba(0, 0, 0, .5); }
+.work-card__cat { color: rgba(238, 241, 245, .7); }
+.work-card:hover, .work-card:focus-visible { transform: translateY(-3px); }
+
+/* ------------------------------------------------------------ keahlian: 5 kartu (3 + 2) */
+.skill-cards { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.skill-card { grid-column: span 2; }
+.skill-card:nth-child(n + 4) { grid-column: span 3; }
+
+/* ------------------------------------------------------------ tombol kembali ke atas */
+.to-top { position: fixed; right: clamp(1rem, 2.5vw, 2rem); bottom: clamp(1rem, 2.5vw, 2rem); z-index: 70; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--ice); color: var(--black); box-shadow: 0 12px 30px rgba(0, 0, 0, .45); font-size: 1.25rem; opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .35s, transform .35s var(--ease), visibility .35s, background .3s; }
+.to-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+.to-top:hover { background: var(--text); }
+.to-top__ico { transform: rotate(180deg); }
+body.menu-open .to-top { opacity: 0; visibility: hidden; }
+
+/* ------------------------------------------------------------ responsif */
+@media (max-width: 900px) {
+  .hero__inner { width: 100%; padding-right: var(--gutter); padding-left: var(--gutter); }
+  .skill-cards { grid-template-columns: 1fr; }
+  .skill-card, .skill-card:nth-child(n + 4) { grid-column: auto; }
+  .sec__word { font-size: 26vw; }
+}
+@media (max-width: 640px) {
+  .hero__eyebrow { font-size: .8rem; letter-spacing: .18em; }
+  .hero__fields li { font-size: .8rem; padding: .38rem .75rem; }
+  .work-card__info { padding: 1.6rem .55rem .5rem; }
+  .work-card__cat { display: none; }
+  .work-card__zoom { display: none; }
+  .to-top { width: 46px; height: 46px; }
+}

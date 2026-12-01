@@ -79,30 +79,57 @@ export function initNavigation({ scene }) {
   $('#portal-labels')?.addEventListener('pointerover', (e) => { const l = e.target.closest('[data-portal]'); if (l) scene?.hover(l.dataset.portal); });
   $('#portal-labels')?.addEventListener('pointerout', (e) => { if (e.target.closest('[data-portal]')) scene?.hover(null); });
 
-  /* ---------------------------------------------------------- galeri masonry */
+  /* ---------------------------------------------------------- galeri: baris rata (justified)
+     Gambar dibagi ke beberapa baris; tiap baris diskalakan sampai pas selebar
+     galeri, jadi sisi kiri, kanan, dan bawah selalu rata. */
   const gallery = $('#gallery');
   const cards = $$('.work-card', gallery);
   let filter = 'all';
-  const colCount = () => { const w = gallery.clientWidth; return w >= 1100 ? 4 : w >= 720 ? 3 : 2; };
-  // Kartu ditaruh berurutan ke kolom yang paling pendek → rapat, tanpa celah.
-  function layoutMasonry() {
-    const n = colCount();
-    const cols = Array.from({ length: n }, () => { const c = document.createElement('div'); c.className = 'masonry__col'; return c; });
-    const heights = new Array(n).fill(0);
-    cards.forEach((c) => {
-      const on = filter === 'all' || c.dataset.category === filter;
-      c.hidden = !on;
-      if (!on) return;
-      const k = heights.indexOf(Math.min(...heights));
-      cols[k].appendChild(c);
-      heights[k] += 1 / Number(c.dataset.ratio) + 0.16; // tinggi gambar + keterangan
-    });
-    gallery.replaceChildren(...cols);
-    gallery.dataset.cols = n;
+  // Bagi daftar (urutan tetap) ke k baris dengan total rasio yang paling merata.
+  function partition(ratios, k) {
+    const n = ratios.length; const pre = [0];
+    ratios.forEach((r) => pre.push(pre[pre.length - 1] + r));
+    const ideal = pre[n] / k;
+    const cost = (i, j) => (pre[j] - pre[i] - ideal) ** 2;
+    const dp = Array.from({ length: k + 1 }, () => new Array(n + 1).fill(Infinity));
+    const cut = Array.from({ length: k + 1 }, () => new Array(n + 1).fill(0));
+    dp[0][0] = 0;
+    for (let r = 1; r <= k; r++) {
+      for (let j = r; j <= n; j++) {
+        for (let i = r - 1; i < j; i++) {
+          const c = dp[r - 1][i] + cost(i, j);
+          if (c < dp[r][j]) { dp[r][j] = c; cut[r][j] = i; }
+        }
+      }
+    }
+    const rows = []; let end = n;
+    for (let r = k; r >= 1; r--) { const start = cut[r][end]; rows.unshift([start, end]); end = start; }
+    return rows;
   }
-  layoutMasonry();
-  let lastCols = colCount();
-  new ResizeObserver(() => { const n = colCount(); if (n !== lastCols) { lastCols = n; layoutMasonry(); } }).observe(gallery);
+  function layoutGallery() {
+    const W = gallery.clientWidth; if (!W) return;
+    const gap = W < 640 ? 8 : 14;
+    const target = W >= 1100 ? 290 : W >= 720 ? 230 : 150;
+    const items = cards.filter((c) => { const on = filter === 'all' || c.dataset.category === filter; c.hidden = !on; return on; });
+    const ratios = items.map((c) => Number(c.dataset.ratio));
+    const total = ratios.reduce((a, b) => a + b, 0);
+    const k = Math.max(1, Math.min(items.length, Math.round((total * target) / W)));
+    const rows = items.length ? partition(ratios, k) : [];
+    const els = rows.map(([i, j]) => {
+      const row = document.createElement('div'); row.className = 'jrow';
+      const sum = ratios.slice(i, j).reduce((a, b) => a + b, 0);
+      const h = Math.min((W - gap * (j - i - 1)) / sum, target * 1.7);
+      for (let x = i; x < j; x++) { items[x].style.width = `${Math.floor(ratios[x] * h)}px`; row.appendChild(items[x]); }
+      return row;
+    });
+    const hiddenBox = document.createElement('div'); hiddenBox.hidden = true;
+    cards.filter((c) => c.hidden).forEach((c) => hiddenBox.appendChild(c));
+    gallery.style.setProperty('--gap', `${gap}px`);
+    gallery.replaceChildren(...els, hiddenBox);
+  }
+  layoutGallery();
+  let lastW = gallery.clientWidth;
+  new ResizeObserver(() => { const w = gallery.clientWidth; if (Math.abs(w - lastW) > 2) { lastW = w; layoutGallery(); } }).observe(gallery);
 
   $('#karya').addEventListener('click', (e) => {
     const card = e.target.closest('[data-work]');
@@ -115,7 +142,7 @@ export function initNavigation({ scene }) {
     if (!chip) return;
     filter = chip.dataset.filter;
     $$('[data-filter]').forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
-    layoutMasonry();
+    layoutGallery();
     const shown = cards.filter((c) => !c.hidden);
     const g = gsap();
     if (g && !isReduced()) g.fromTo(shown, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out', stagger: 0.03 });

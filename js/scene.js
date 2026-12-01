@@ -510,9 +510,26 @@ export function createUniverse(canvas, opts) {
     pulse: 0,
   };
 
+  /* Desktop: kamera dihitung otomatis supaya SEMUA objek muat utuh di sisi
+     kanan layar (teks hero di kiri), berapa pun ukuran layarnya. */
+  const VIEW = { center: 0.7, half: 0.25, fill: 0.78 };
   function hubRig() {
     const c = layout.camera;
-    return { pos: new THREE.Vector3().fromArray(c.pos), target: new THREE.Vector3().fromArray(c.target), fov: c.fov };
+    if (layoutKey !== 'wide') return { pos: new THREE.Vector3().fromArray(c.pos), target: new THREE.Vector3().fromArray(c.target), fov: c.fov };
+    const sc = layout.scale || 1;
+    const pts = order.map((id) => [layout.portals[id], 2.1 * sc]).concat([[layout.core, 3.6]]);
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    pts.forEach(([p, r]) => { x0 = Math.min(x0, p[0] - r); x1 = Math.max(x1, p[0] + r); y0 = Math.min(y0, p[1] - r); y1 = Math.max(y1, p[1] + r); });
+    const cx = (x0 + x1) / 2; const cy = (y0 + y1) / 2;
+    const hx = (x1 - x0) / 2; const hy = (y1 - y0) / 2;
+    const fov = c.fov; const t = Math.tan(THREE.MathUtils.degToRad(fov / 2));
+    const aspect = (canvas.clientWidth || window.innerWidth) / (canvas.clientHeight || window.innerHeight);
+    const d = Math.max(hy / (VIEW.fill * t), hx / (VIEW.half * 2 * t * aspect)) * 1.08 + 3;
+    return { pos: new THREE.Vector3(cx, cy + 0.8, d), target: new THREE.Vector3(cx, cy, 0), fov };
+  }
+  function applyViewOffset(w, h) {
+    if (layoutKey === 'wide') camera.setViewOffset(w, h, -(VIEW.center - 0.5) * w, 0, w, h);
+    else camera.clearViewOffset();
   }
 
   function portalWorld(id) {
@@ -605,9 +622,13 @@ export function createUniverse(canvas, opts) {
   function resize() {
     const w = canvas.clientWidth || window.innerWidth; const h = canvas.clientHeight || window.innerHeight;
     renderer.setSize(w, h, false);
-    camera.aspect = w / h; camera.updateProjectionMatrix();
+    camera.aspect = w / h;
+    const changed = applyLayout(true);
+    applyViewOffset(w, h);
+    camera.updateProjectionMatrix();
     starMat.uniforms.uPR.value = renderer.getPixelRatio();
-    if (applyLayout(true)) {
+    if (!changed && state.mode === 'hub') { const to = hubRig(); rig.pos.copy(to.pos); rig.target.copy(to.target); }
+    if (changed) {
       if (state.mode === 'hub') tweenRig(hubRig(), 0.8, 'power3.inOut');
       else if (state.mode === 'welcome') { const wl = layout.welcome; tweenRig({ pos: new THREE.Vector3().fromArray(wl.pos), target: new THREE.Vector3().fromArray(wl.target), fov: wl.fov }, 0.8, 'power3.inOut'); }
       else if (state.mode === 'room' && state.room) setTimeout(() => tweenRig(roomRig(state.room), 0.8, 'power3.inOut'), 850);

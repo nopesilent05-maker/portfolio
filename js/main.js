@@ -6,6 +6,7 @@ import { createUniverse, webglAvailable } from './scene.js';
 import { renderPage, renderNav, icon } from './render.js';
 import { initNavigation } from './navigation.js';
 import { introReveal, initReveal, initSmoothScroll, stopSmoothScroll, isReduced } from './animations.js';
+import { initParallax, initBackToTop } from './extras.js';
 
 const $ = (s) => document.querySelector(s);
 const html = document.documentElement;
@@ -85,6 +86,8 @@ async function boot() {
   if (!scene) html.classList.add('no-webgl');
 
   initNavigation({ scene });
+  initParallax({ words: { tentang: 'TENTANG', keahlian: 'KEAHLIAN', karya: 'KARYA', uiux: 'UI/UX', web: 'WEBSITE', pengalaman: 'PERJALANAN', kontak: 'HALO!' } });
+  initBackToTop();
   initMotionToggle(scene);
   initReveal();
   initSmoothScroll();

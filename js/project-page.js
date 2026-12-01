@@ -6,6 +6,7 @@ import { uiuxProjects, devProjects, shotsOf, findProject } from './projects.js';
 import { icon, esc, status, tags, toolChips } from './render.js';
 import { initReveal, initSmoothScroll, scrollToEl } from './animations.js';
 import { initLightbox, LIGHTBOX_HTML } from './lightbox.js';
+import { initParallax, initBackToTop } from './extras.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const AREA = {
@@ -170,6 +171,9 @@ if (!found) {
   });
   document.addEventListener('load', (e) => { if (e.target.tagName === 'IMG') e.target.classList.add('is-loaded'); }, true);
 }
+
+initParallax();
+initBackToTop();
 
 window.addEventListener('load', () => {
   initSmoothScroll();

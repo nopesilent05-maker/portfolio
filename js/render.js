@@ -48,28 +48,20 @@ const head = (eyebrowIcon, eyebrow, title, lede) => `
 
 /* ------------------------------------------------------------ hero */
 function hero() {
-  const nDesign = designWorks.length;
-  const nApps = shown(uiuxProjects).length + shown(devProjects).length;
   return `
   <section class="hero" id="beranda" aria-labelledby="hero-name">
     <canvas id="universe" class="universe" aria-hidden="true"></canvas>
     <div class="portal-labels" id="portal-labels" aria-hidden="true">${Object.entries(PORTALS).map(([id, p]) => `<a class="portal-label" href="#${p.target}" data-portal="${id}" tabindex="-1"><span class="portal-label__ico">${icon(p.icon)}</span><span>${esc(p.label)}</span></a>`).join('')}</div>
     <div class="hero__inner">
-      <p class="hero__hello" data-intro>Halo, saya 👋</p>
+      <p class="hero__eyebrow" data-intro><span class="hero__eyebrow-line"></span>Portofolio ${new Date().getFullYear()}</p>
       <h1 class="hero__name" id="hero-name"><span class="line"><span data-intro-line>Ikrom</span></span><span class="line"><span data-intro-line>Muzadi</span></span></h1>
       <p class="hero__role" data-intro>${esc(profile.roleId)}</p>
-      <p class="hero__tagline" data-intro>${esc(profile.tagline)} Saya mengerjakan desain grafis, desain UI/UX, dan website.</p>
-      <div class="hero__actions" data-intro>
-        <a class="btn btn--primary btn--lg" href="#karya">${icon('palette')} Lihat Karya</a>
-        <a class="btn btn--ghost btn--lg" href="#kontak">${icon('message-circle')} Hubungi Saya</a>
-      </div>
-      <ul class="hero__stats" data-intro>
-        <li><b>${nDesign}</b><span>Karya desain</span></li>
-        <li><b>${nApps}</b><span>Website & aplikasi</span></li>
-        <li><b>${certificates.length}</b><span>Sertifikat & kegiatan</span></li>
+      <p class="hero__tagline" data-intro>${esc(profile.tagline)}</p>
+      <ul class="hero__fields" data-intro>
+        <li>${icon('palette')} Desain Grafis</li><li>${icon('smartphone')} UI/UX</li><li>${icon('code-xml')} Website</li><li>${icon('database')} Database</li>
       </ul>
     </div>
-    <a class="hero__scroll" href="#tentang"><span>Gulir untuk melihat</span>${icon('arrow-down')}</a>
+    <a class="hero__scroll" href="#tentang"><span>Gulir untuk mengenal saya</span>${icon('arrow-down')}</a>
   </section>`;
 }
 
@@ -108,13 +100,12 @@ function skillsSec() {
   return `
   <section class="sec sec--alt" id="keahlian" aria-labelledby="keahlian-title">
     <div class="wrap">
-      ${head('wrench', 'Keahlian', 'Apa yang bisa saya kerjakan', 'Empat bidang yang sering saling terhubung dalam satu proyek, beserta software yang saya pakai.')}
+      ${head('wrench', 'Keahlian', 'Apa yang bisa saya kerjakan', 'Lima bidang yang sering saling terhubung dalam satu proyek, dari tampilan sampai data di belakangnya.')}
       <div class="skill-cards">${skills.map((s) => `
         <article class="skill-card" data-reveal>
           <span class="skill-card__ico">${icon(s.icon)}</span>
           <h3>${esc(s.title)}</h3>
           <p>${esc(s.text)}</p>
-          ${toolChips(s.tools)}
         </article>`).join('')}
       </div>
       <h3 class="sub-title" data-reveal>Software yang saya kuasai</h3>
@@ -123,7 +114,7 @@ function skillsSec() {
   </section>`;
 }
 
-/* ------------------------------------------------------------ karya desain (masonry) */
+/* ------------------------------------------------------------ karya desain (baris rata) */
 function workCard(w) {
   const cover = w.images[0];
   const many = w.images.length > 1;
@@ -150,7 +141,7 @@ function designSec() {
     <div class="wrap">
       ${head('palette', 'Karya Desain Grafis', 'Pilihan karya desain', `<span class="howto">${icon('mouse-pointer-click')}</span> Pilih kategori, lalu <b>klik gambar</b> untuk melihatnya lebih besar.`)}
       <div class="filters" role="group" aria-label="Saring berdasarkan kategori" data-reveal>${chips}</div>
-      <div class="masonry" id="gallery" aria-live="polite">${designWorks.map(workCard).join('')}</div>
+      <div class="justified" id="gallery" aria-live="polite">${designWorks.map(workCard).join('')}</div>
     </div>
   </section>`;
 }

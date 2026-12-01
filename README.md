@@ -28,6 +28,7 @@ Atau di VS Code: ekstensi **Live Server** → *Open with Live Server*. Lalu buka
 portfolio/
 ├── index.html            # landing page (semua bagian)
 ├── proyek.html           # halaman detail proyek: proyek.html?id=<id>
+├── demo/bc-dkv/          # salinan website Business Center DKV (bisa dikunjungi online)
 ├── _headers              # header cache & keamanan untuk Cloudflare Pages
 ├── assets/
 │   ├── images/
@@ -43,7 +44,8 @@ portfolio/
 │   ├── style.css         # design system + semua bagian halaman
 │   ├── animations.css    # keyframes, efek muncul, mode Matikan animasi
 │   ├── responsive.css    # laptop, tablet, ponsel
-│   └── project.css       # halaman detail proyek
+│   ├── project.css       # halaman detail proyek
+│   └── extras.css        # hero, background parallax, galeri baris rata, tombol ke atas
 └── js/
     ├── projects.js       # ⭐ SEMUA KONTEN (profil, skill, pengalaman, proyek)
     ├── render.js         # membangun semua bagian halaman & detail proyek
@@ -51,6 +53,7 @@ portfolio/
     ├── navigation.js     # menu, penanda bagian aktif, galeri masonry
     ├── project-page.js   # isi halaman detail proyek
     ├── lightbox.js       # penampil gambar layar penuh
+    ├── extras.js         # background parallax & tombol kembali ke atas
     ├── animations.js     # animasi teks hero, muncul saat scroll, smooth scroll
     ├── icons.js          # ikon UI (Lucide) sebagai SVG inline
     ├── main.js           # urutan boot: loader → halaman → semesta 3D
@@ -62,7 +65,7 @@ portfolio/
 Beranda (hero 3D) → Tentang → Keahlian → Karya Desain → UI/UX → Website → Pengalaman → Kontak.
 Menu atas (di ponsel: tombol **Menu**) langsung menggulir ke tiap bagian. Objek 3D di hero juga bisa diklik untuk menuju bagiannya. Setiap proyek UI/UX dan website punya **halaman detail sendiri** (`proyek.html?id=...`) berisi ringkasan, tujuan, fitur, dan galeri tangkapan layar per bagian. Gambar besar dibuka dengan klik dan ditutup dengan tombol **Tutup** atau Esc.
 
-Galeri desain memakai **tata letak masonry**: setiap gambar tampil utuh sesuai ukurannya, dan diletakkan ke kolom yang paling pendek, jadi tidak ada ruang kosong (4 kolom di desktop, 3 di tablet, 2 di ponsel).
+Galeri desain memakai **baris rata (justified)**: gambar dibagi ke beberapa baris yang masing-masing diskalakan selebar galeri, jadi sisi kiri, kanan, dan bawah selalu rata.
 
 ---
 
