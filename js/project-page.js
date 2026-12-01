@@ -178,9 +178,4 @@ initBackToTop();
 window.addEventListener('load', () => {
   initSmoothScroll();
   initReveal(main);
-  const g = window.gsap;
-  if (g && document.documentElement.dataset.motion !== 'reduced') {
-    g.fromTo('.pj-hero > *', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', stagger: 0.06 });
-    g.fromTo('.pj-cover', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: 'power3.out', delay: 0.25 });
-  }
 });

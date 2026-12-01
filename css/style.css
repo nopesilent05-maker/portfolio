@@ -246,7 +246,9 @@ body:not(.is-loading) .loader { opacity: 0; visibility: hidden; pointer-events: 
 
 /* ------------------------------------------------------------ pengalaman */
 .exp-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .9fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
-.exp-grid > div:last-child { padding-top: clamp(0rem, 8vw, 9rem); }
+.exp-grid > div:last-child { padding-top: 0; }
+.exp-grid .sub-title--first { margin-bottom: 1.6rem; }
+.exp-grid .timeline { margin-top: 0; }
 .timeline { position: relative; margin-left: 21px; border-left: 1px solid var(--line-2); }
 .tl-item { position: relative; padding: 0 0 2.2rem 2.4rem; }
 .tl-item:last-child { padding-bottom: 0; }

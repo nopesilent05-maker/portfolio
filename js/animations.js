@@ -24,6 +24,16 @@ export function introReveal() {
 export function initReveal(root = document) {
   // Kartu galeri ikut dianimasikan walau tidak diberi data-reveal di HTML.
   root.querySelectorAll('.jrow .work-card, .dev-card__media').forEach((el) => el.setAttribute('data-reveal', ''));
+  // Semua isi lain ikut punya animasi masuk (kecil-kecil, bergantian).
+  const ALL = [
+    '.tl-item li', '.tags .tag', '.filters .chip', '.mini-features li', '.tool-chips li',
+    '.case__title', '.case__kicker', '.case__summary', '.case__meta', '.case__actions .btn',
+    '.dev-card__top', '.dev-card__kicker', '.dev-card__summary', '.dev-card__actions .btn',
+    '.facts > div', '.profile-card .btn', '.skill-card__ico', '.contact__actions .btn', '.contact__title', '.site-foot > *',
+    '.pj-crumbs', '.pj-kicker', '.pj-title', '.pj-summary', '.pj-meta__item', '.pj-tech', '.pj-actions .btn', '.pj-cover',
+    '.pj-features li', '.pj-flow li', '.pj-shot', '.pj-callout', '.pj-group__head', '.pj-next', '.pj-foot .btn', '.pj-h2', '.pj-hint',
+  ].join(',');
+  root.querySelectorAll(ALL).forEach((el) => { if (!el.closest('.hero')) el.setAttribute('data-reveal', ''); });
   const els = [...root.querySelectorAll('[data-reveal]')];
   const secs = [...root.querySelectorAll('.sec')];
   if (isReduced() || !('IntersectionObserver' in window)) {
@@ -65,7 +75,8 @@ export function initReveal(root = document) {
   const sweep = () => {
     ticking = false;
     const vh = window.innerHeight;
-    const passed = [...watch.keys()].filter((t) => t.getBoundingClientRect().top < vh * 0.92);
+    const atEnd = window.scrollY + vh >= document.documentElement.scrollHeight - 4;
+    const passed = [...watch.keys()].filter((t) => t.getBoundingClientRect().top < vh * (atEnd ? 1 : 0.92));
     if (passed.length) show(passed);
     if (!watch.size) window.removeEventListener('scroll', onScroll);
   };

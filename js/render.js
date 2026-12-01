@@ -57,9 +57,6 @@ function hero() {
       <h1 class="hero__name" id="hero-name"><span class="line"><span data-intro-line>Ikrom</span></span><span class="line"><span data-intro-line>Muzadi</span></span></h1>
       <p class="hero__role" data-intro>${esc(profile.roleId)}</p>
       <p class="hero__tagline" data-intro>${esc(profile.tagline)}</p>
-      <ul class="hero__fields" data-intro>
-        <li>${icon('palette')} Desain Grafis</li><li>${icon('smartphone')} UI/UX</li><li>${icon('code-xml')} Website</li><li>${icon('database')} Database</li>
-      </ul>
     </div>
     <a class="hero__scroll" href="#tentang"><span>Gulir untuk mengenal saya</span>${icon('arrow-down')}</a>
   </section>`;
@@ -217,9 +214,12 @@ function devSec() {
 function expSec() {
   return `
   <section class="sec sec--alt" id="pengalaman" aria-labelledby="pengalaman-title">
+    <div class="wrap">
+      ${head('briefcase', 'Pengalaman', 'Pengalaman & pendidikan', 'Diurutkan dari yang terbaru.')}
+    </div>
     <div class="wrap exp-grid">
       <div>
-        ${head('briefcase', 'Pengalaman', 'Pengalaman & pendidikan', 'Diurutkan dari yang terbaru.')}
+        <h3 class="sub-title sub-title--first" data-reveal>Perjalanan saya</h3>
         <ol class="timeline">${timeline.map((t) => `
           <li class="tl-item" data-reveal>
             <span class="tl-item__ico">${icon(t.icon)}</span>
